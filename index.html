@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Cross-cultural negotiation</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --line:#2a323d;
+    --txt:#e6edf3; --dim:#96a3b3; --acc:#4f8cff; --ok:#2ea043; --ko:#e5534b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-text-size-adjust:100%}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);
+         background:var(--panel2);color:var(--txt);padding:10px 16px;transition:.12s}
+  button:hover{border-color:var(--acc)}
+  .primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+  .primary:hover{filter:brightness(1.1)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  /* accueil */
+  .modes{display:grid;gap:10px;margin:0 0 6px}
+  .mode{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);
+        border-radius:10px;background:var(--panel2);cursor:pointer}
+  .mode.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+  .mode b{display:block}
+  .mode small{color:var(--dim)}
+  .mode input{margin-top:4px;accent-color:var(--acc)}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:20px 0 8px}
+  .lbl:first-child{margin-top:0}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{padding:6px 12px;font-size:13.5px;border-radius:99px}
+  .chip.on{border-color:var(--acc);background:rgba(79,140,255,.16);color:#fff}
+  .chip i{font-style:normal;color:var(--dim);margin-left:5px;font-size:12px}
+  .pool{color:var(--dim);font-size:13px;margin:10px 0 0}
+  .exolink{display:block;margin-top:14px;padding:14px 16px;border:1px solid var(--line);
+           border-radius:10px;background:var(--panel);text-decoration:none;color:var(--txt)}
+  .exolink:hover{border-color:var(--acc)}
+  .exolink b{display:block;color:var(--acc)}
+  .exolink small{color:var(--dim)}
+  /* progression */
+  .top{display:flex;justify-content:space-between;align-items:center;
+       font-size:13px;color:var(--dim);margin-bottom:8px}
+  .bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .bar>div{height:100%;background:var(--acc);width:0;transition:width .25s}
+  .tag{display:inline-block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;
+       color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-bottom:12px}
+  .qtxt{font-size:19px;font-weight:600;margin:0 0 18px;line-height:1.45}
+  /* QCM */
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;line-height:1.45}
+  .opt .k{flex:0 0 22px;height:22px;border-radius:5px;background:#0e1116;border:1px solid var(--line);
+          color:var(--dim);font-size:12px;display:grid;place-items:center;font-weight:600}
+  .opt.good{border-color:var(--ok);background:rgba(46,160,67,.14)}
+  .opt.good .k{border-color:var(--ok);color:var(--ok)}
+  .opt.bad{border-color:var(--ko);background:rgba(229,83,75,.14)}
+  .opt.bad .k{border-color:var(--ko);color:var(--ko)}
+  .opt[disabled]{cursor:default;opacity:.7}
+  .opt.good[disabled],.opt.bad[disabled]{opacity:1}
+  /* réponse libre */
+  textarea{width:100%;min-height:90px;background:var(--panel2);color:var(--txt);
+           border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--acc)}
+  .reveal{margin-top:16px;padding:14px;border-radius:9px;background:rgba(79,140,255,.1);
+          border:1px solid var(--acc)}
+  .reveal .rl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:4px}
+  .fb{margin-top:16px;font-size:15px}
+  .fb b.ok{color:var(--ok)} .fb b.ko{color:var(--ko)}
+  .expl{margin-top:8px;color:var(--dim);font-size:14.5px;border-left:2px solid var(--line);padding-left:11px}
+  .actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hint{color:var(--dim);font-size:12.5px}
+  /* résultats */
+  .score{font-size:46px;font-weight:700;margin:6px 0 0}
+  .score small{font-size:18px;color:var(--dim);font-weight:400}
+  .verdict{color:var(--dim);margin:2px 0 20px}
+  h2{font-size:16px;margin:26px 0 10px}
+  .th{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;
+      font-size:13.5px;margin-bottom:7px}
+  .th .tb{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
+  .th .tb>div{height:100%;background:var(--ok)}
+  .th .tb>div.low{background:var(--ko)}
+  .th span:last-child{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+  .fail{border:1px solid var(--line);border-left:3px solid var(--ko);border-radius:9px;
+        padding:13px 15px;margin-bottom:10px;background:var(--panel2)}
+  .fail .q{font-weight:600;margin-bottom:8px}
+  .fail .yours{color:var(--ko);font-size:14px}
+  .fail .right{color:var(--ok);font-size:14px;margin-top:4px}
+  .fail .expl{margin-top:8px;font-size:13.5px}
+  /* fiche de révision */
+  .mini{padding:5px 11px;font-size:13px}
+  .top button{margin-left:9px}
+  .grp{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);
+       margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .grp:first-child{margin-top:6px}
+  .qa{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+      padding:14px 16px;margin-bottom:9px;display:flex;gap:13px;align-items:flex-start}
+  .qa .n{flex:0 0 32px;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;padding-top:2px}
+  .qa .q{font-weight:600;margin-bottom:7px}
+  .qa .a{color:#9fe0ae;border-left:2px solid var(--ok);padding-left:11px}
+  .qa .x{color:var(--dim);font-size:13.5px;margin-top:6px}
+  #sheet.noans .qa .a,#sheet.noans .qa .x{display:none}
+  .hidden{display:none}
+  @media(max-width:520px){.th{grid-template-columns:110px 1fr 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ACCUEIL -->
+  <section id="home">
+    <h1>Quiz — Cross-cultural negotiation</h1>
+    <p class="sub"><span id="total"></span> questions sur les 607 slides du cours, tirées dans un ordre
+      différent à chaque partie. Questions en anglais, explications en français.</p>
+    <div class="card">
+      <div class="lbl">Mode</div>
+      <div class="modes" id="modes">
+        <label class="mode sel"><input type="radio" name="mode" value="qcm" checked>
+          <span><b>QCM — 4 propositions</b><small>Comme à l'examen : une seule bonne réponse, propositions mélangées, explication après chaque question.</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="libre">
+          <span><b>Réponse libre (flashcard)</b><small>Tu réponds de tête, tu compares à la correction, tu t'auto-évalues.</small></span></label>
+        <label class="mode"><input type="radio" name="mode" value="fiche">
+          <span><b>Fiche de révision</b><small>Toutes les questions et leurs réponses sur une seule page, classées par chapitre.</small></span></label>
+      </div>
+
+      <div id="lenWrap">
+        <div class="lbl">Longueur</div>
+        <div class="chips" id="lens">
+          <button class="chip" data-n="20">Examen blanc<i>20</i></button>
+          <button class="chip on" data-n="50">Entraînement<i>50</i></button>
+          <button class="chip" data-n="100">Long<i>100</i></button>
+          <button class="chip" data-n="0">Marathon<i>tout</i></button>
+        </div>
+      </div>
+
+      <div class="lbl">Chapitres</div>
+      <div class="chips" id="themes"></div>
+      <p class="pool" id="pool"></p>
+
+      <div style="margin-top:20px"><button class="primary" id="start">Commencer</button></div>
+    </div>
+    <a class="exolink" href="synthese.html">
+      <span><b>Synthèse du cours →</b>
+      <small>Tout le cours résumé dans l'ordre du prof, avec les scénarios, la fiche « les pays dans les cases » et les flashcards.</small></span>
+    </a>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="top">
+      <span id="counter"></span>
+      <span><span id="live"></span>
+            <button id="quitQuiz" class="mini">Menu</button></span>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="card">
+      <span class="tag" id="qtag"></span>
+      <p class="qtxt" id="qtxt"></p>
+      <div id="opts" class="opts"></div>
+      <div id="freebox" class="hidden">
+        <textarea id="free" placeholder="Écris ta réponse ici (ou réponds de tête)…"></textarea>
+        <div id="revealBox" class="reveal hidden">
+          <div class="rl">Réponse attendue</div>
+          <div id="revealTxt"></div>
+          <div class="expl" id="revealExpl"></div>
+        </div>
+      </div>
+      <div id="fb" class="fb hidden"></div>
+      <div class="actions" id="actions"></div>
+    </div>
+  </section>
+
+  <!-- RÉSULTATS -->
+  <section id="res" class="hidden">
+    <div class="card">
+      <h1>Résultat</h1>
+      <p class="score"><span id="sc"></span><small id="scOf"></small></p>
+      <p class="verdict" id="verdict"></p>
+      <div class="row">
+        <button class="primary" id="again">Rejouer (nouveau tirage)</button>
+        <button id="retry">Refaire seulement les ratées</button>
+        <button id="menu">Menu</button>
+      </div>
+      <div id="byTheme"></div>
+    </div>
+    <div id="fails"></div>
+  </section>
+
+  <!-- FICHE DE RÉVISION -->
+  <section id="sheet" class="hidden">
+    <div class="top">
+      <span id="sheetTitle"></span>
+      <span><button id="toggleA" class="mini">Masquer les réponses</button>
+            <button id="backSheet" class="mini">Menu</button></span>
+    </div>
+    <div id="sheetBody"></div>
+  </section>
+
+</div>
+
+<script src="questions.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; }
+  return a; };
+
+/* Chapitres, dans l'ordre du cours */
+const GROUPS = {
+  intro:    "1 · Globalisation",
+  context:  "2 · High / low context",
+  diff:     "3a–c · Status, time, action",
+  religion: "3d · Religion",
+  gender:   "3e · Gender",
+  trust:    "3f–g · Trust, face, guanxi",
+  silent:   "3h · Silent language",
+  culture:  "4 · What is culture ?",
+  hofstede: "5 · Hofstede",
+  lewis:    "6 · Lewis",
+  nego:     "7 · Négociation",
+  wursten:  "8 · Wursten (6 groupes)"
+};
+
+let deck = [], idx = 0, score = 0, fails = [], mode = "qcm", answered = false, cur = null;
+let len = 50;
+const picked = new Set(Object.keys(GROUPS));
+
+/* --- accueil --- */
+$("total").textContent = QUESTIONS.length;
+
+function pool() { return QUESTIONS.filter(q => picked.has(q.c)); }
+
+function refreshHome() {
+  Array.from($("themes").children).forEach(b => {
+    b.classList.toggle("on", b.dataset.c === "*" ? picked.size === Object.keys(GROUPS).length
+                                                 : picked.has(b.dataset.c));
+  });
+  const n = pool().length;
+  const fiche = document.querySelector('input[name=mode]:checked').value === "fiche";
+  const played = fiche || !len ? n : Math.min(len, n);
+  $("pool").textContent = n
+    ? (fiche ? n + " questions dans la fiche."
+             : played + " question" + (played > 1 ? "s" : "") + " tirées parmi " + n + ".")
+    : "Choisis au moins un chapitre.";
+  $("start").disabled = !n;
+  $("start").style.opacity = n ? "" : ".5";
+}
+
+(function buildThemes() {
+  const mk = (c, label, count) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.dataset.c = c;
+    b.textContent = label;
+    const i = document.createElement("i"); i.textContent = count; b.appendChild(i);
+    $("themes").appendChild(b);
+    return b;
+  };
+  mk("*", "Tout le cours", QUESTIONS.length).onclick = () => {
+    const all = picked.size === Object.keys(GROUPS).length;
+    picked.clear();
+    if (!all) Object.keys(GROUPS).forEach(c => picked.add(c));
+    refreshHome();
+  };
+  Object.keys(GROUPS).forEach(c => {
+    mk(c, GROUPS[c], QUESTIONS.filter(q => q.c === c).length).onclick = () => {
+      /* premier clic depuis « tout » : on isole ce chapitre, c'est le geste le plus courant */
+      if (picked.size === Object.keys(GROUPS).length) { picked.clear(); picked.add(c); }
+      else if (picked.has(c)) picked.delete(c);
+      else picked.add(c);
+      refreshHome();
+    };
+  });
+})();
+
+Array.from($("lens").children).forEach(b => b.onclick = () => {
+  len = +b.dataset.n;
+  Array.from($("lens").children).forEach(x => x.classList.toggle("on", x === b));
+  refreshHome();
+});
+
+/* --- Fiche de révision : tout sur une page, dans l'ordre du cours --- */
+function showSheet() {
+  $("home").classList.add("hidden");
+  $("sheet").classList.remove("hidden");
+  const box = $("sheetBody");
+  box.innerHTML = "";
+  let n = 0;
+  Object.keys(GROUPS).forEach(cat => {
+    if (!picked.has(cat)) return;
+    const list = QUESTIONS.filter(q => q.c === cat);
+    if (!list.length) return;
+    const h = document.createElement("div");
+    h.className = "grp";
+    h.textContent = GROUPS[cat] + " — " + list.length;
+    box.appendChild(h);
+    list.forEach(q => {
+      const d = document.createElement("div");
+      d.className = "qa";
+      d.innerHTML = '<div class="n"></div><div style="flex:1"><div class="q"></div><div class="a"></div><div class="x"></div></div>';
+      d.children[0].textContent = (++n) + ".";
+      d.children[1].children[0].textContent = q.q;
+      d.children[1].children[1].textContent = q.a;
+      d.children[1].children[2].textContent = q.e || "";
+      box.appendChild(d);
+    });
+  });
+  $("sheetTitle").textContent = "Fiche de révision — " + n + " questions";
+  window.scrollTo(0, 0);
+}
+
+function start(list, full) {
+  mode = document.querySelector('input[name=mode]:checked').value;
+  if (mode === "fiche") { showSheet(); return; }
+  deck = shuffle(list);
+  if (!full && len && deck.length > len) deck = deck.slice(0, len);
+  idx = 0; score = 0; fails = [];
+  $("home").classList.add("hidden"); $("res").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  render();
+}
+
+function liveScore() {
+  $("live").textContent = score + (score > 1 ? " bonnes réponses" : " bonne réponse");
+}
+
+function render() {
+  cur = deck[idx]; answered = false;
+  $("counter").textContent = "Question " + (idx + 1) + " / " + deck.length;
+  liveScore();
+  $("prog").style.width = (idx / deck.length * 100) + "%";
+  $("qtag").textContent = GROUPS[cur.c];
+  $("qtxt").textContent = cur.q;
+  $("fb").className = "fb hidden"; $("fb").textContent = "";
+  $("actions").innerHTML = "";
+  $("opts").innerHTML = ""; $("opts").classList.add("hidden");
+  $("freebox").classList.add("hidden");
+  $("revealBox").classList.add("hidden");
+
+  if (mode === "qcm") {
+    $("opts").classList.remove("hidden");
+    shuffle([cur.a].concat(cur.o)).forEach((txt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      const k = document.createElement("span"); k.className = "k"; k.textContent = i + 1;
+      const s = document.createElement("span"); s.textContent = txt;
+      b.append(k, s);
+      b.onclick = () => pick(b, txt);
+      $("opts").appendChild(b);
+    });
+    $("actions").innerHTML = '<span class="hint">Touches 1 à 4 pour répondre, Entrée pour continuer.</span>';
+  } else {
+    $("freebox").classList.remove("hidden");
+    $("free").value = ""; $("free").disabled = false; $("free").focus();
+    addBtn("Voir la réponse", reveal, true);
+    $("actions").insertAdjacentHTML("beforeend", '<span class="hint">Ctrl+Entrée pour révéler.</span>');
+  }
+  window.scrollTo(0, 0);
+}
+
+function addBtn(label, fn, primary) {
+  const b = document.createElement("button");
+  b.textContent = label; if (primary) b.className = "primary";
+  b.onclick = fn; $("actions").appendChild(b); return b;
+}
+
+function explain(q) {
+  if (!q.e) return null;
+  const d = document.createElement("div");
+  d.className = "expl"; d.textContent = q.e;
+  return d;
+}
+
+/* --- QCM --- */
+function pick(btn, txt) {
+  if (answered) return;
+  answered = true;
+  const good = txt === cur.a;
+  Array.from($("opts").children).forEach(b => {
+    b.disabled = true;
+    if (b.lastChild.textContent === cur.a) b.classList.add("good");
+  });
+  if (good) score++;
+  else { btn.classList.add("bad"); fails.push({ q: cur, given: txt }); }
+  liveScore();
+  $("fb").className = "fb";
+  $("fb").innerHTML = good ? '<b class="ok">Correct</b>' : '<b class="ko">Raté</b>';
+  const ex = explain(cur); if (ex) $("fb").appendChild(ex);
+  $("actions").innerHTML = "";
+  addBtn(idx + 1 < deck.length ? "Question suivante" : "Voir le résultat", next, true);
+}
+
+/* --- Réponse libre --- */
+function reveal() {
+  if (answered) return;
+  answered = true;
+  $("revealTxt").textContent = cur.a;
+  $("revealExpl").textContent = cur.e || "";
+  $("revealExpl").classList.toggle("hidden", !cur.e);
+  $("revealBox").classList.remove("hidden");
+  $("free").disabled = true;
+  $("actions").innerHTML = '<span class="hint">Tu l\'avais ?</span>';
+  addBtn("Je l'avais", () => { score++; next(); }, true);
+  addBtn("Raté", () => { fails.push({ q: cur, given: $("free").value.trim() || "(rien)" }); next(); });
+}
+
+function next() {
+  idx++;
+  if (idx < deck.length) render(); else finish();
+}
+
+function finish() {
+  $("quiz").classList.add("hidden");
+  $("res").classList.remove("hidden");
+  const pct = Math.round(score / deck.length * 100);
+  $("sc").textContent = score;
+  $("scOf").textContent = " / " + deck.length + " — " + pct + "%";
+  $("verdict").textContent =
+    pct === 100 ? "Sans faute. Le cours est acquis." :
+    pct >= 80 ? "Solide. Revois juste les points ci-dessous." :
+    pct >= 50 ? "Ça vient — repasse sur les ratées." :
+                "Relis la synthèse, puis refais un tour.";
+  $("retry").style.display = fails.length ? "" : "none";
+
+  /* détail par chapitre : là où ça coince */
+  const bt = $("byTheme");
+  bt.innerHTML = "";
+  const failed = new Set(fails.map(f => f.q));
+  const rows = Object.keys(GROUPS).map(c => {
+    const l = deck.filter(q => q.c === c);
+    return { c, n: l.length, ok: l.filter(q => !failed.has(q)).length };
+  }).filter(r => r.n);
+  if (rows.length > 1) {
+    const h = document.createElement("h2"); h.textContent = "Par chapitre"; bt.appendChild(h);
+    rows.forEach(r => {
+      const d = document.createElement("div");
+      d.className = "th";
+      d.innerHTML = '<span></span><div class="tb"><div></div></div><span></span>';
+      d.children[0].textContent = GROUPS[r.c];
+      const p = r.ok / r.n;
+      d.children[1].firstChild.style.width = Math.round(p * 100) + "%";
+      if (p < .6) d.children[1].firstChild.className = "low";
+      d.children[2].textContent = r.ok + " / " + r.n;
+      bt.appendChild(d);
+    });
+  }
+
+  const box = $("fails");
+  box.innerHTML = "";
+  if (fails.length) {
+    const h = document.createElement("h2");
+    h.textContent = "À revoir — " + fails.length + (fails.length > 1 ? " questions ratées" : " question ratée");
+    box.appendChild(h);
+  }
+  fails.forEach(f => {
+    const d = document.createElement("div");
+    d.className = "fail";
+    d.innerHTML = '<div class="q"></div><div class="yours"></div><div class="right"></div>';
+    d.children[0].textContent = f.q.q;
+    d.children[1].textContent = "Ta réponse : " + f.given;
+    d.children[2].textContent = "Réponse : " + f.q.a;
+    const ex = explain(f.q); if (ex) d.appendChild(ex);
+    box.appendChild(d);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* --- navigation --- */
+$("start").onclick = () => start(pool());
+$("again").onclick = () => start(pool());
+$("retry").onclick = () => start(fails.map(f => f.q), true);
+$("menu").onclick = () => { $("res").classList.add("hidden"); $("home").classList.remove("hidden"); };
+$("backSheet").onclick = () => { $("sheet").classList.add("hidden"); $("home").classList.remove("hidden"); };
+$("quitQuiz").onclick = () => {
+  if (idx > 0 && !confirm("Quitter la partie en cours ? Ta progression sera perdue.")) return;
+  $("quiz").classList.add("hidden"); $("home").classList.remove("hidden"); window.scrollTo(0, 0);
+};
+$("toggleA").onclick = () => {
+  const off = $("sheet").classList.toggle("noans");
+  $("toggleA").textContent = off ? "Afficher les réponses" : "Masquer les réponses";
+};
+document.querySelectorAll('.mode input[name=mode]').forEach(r => r.onchange = () => {
+  document.querySelectorAll('label.mode').forEach(l => {
+    const i = l.querySelector('input[name=mode]');
+    if (i) l.classList.toggle("sel", i.checked);
+  });
+  const fiche = r.value === "fiche" && r.checked;
+  $("lenWrap").classList.toggle("hidden", fiche);
+  $("start").textContent = fiche ? "Ouvrir la fiche" : "Commencer";
+  refreshHome();
+});
+
+document.addEventListener("keydown", e => {
+  if (!$("quiz").classList.contains("hidden")) {
+    if (mode === "qcm" && !answered && e.key >= "1" && e.key <= "4") {
+      const b = $("opts").children[+e.key - 1]; if (b) b.click();
+    } else if (mode === "qcm" && answered && e.key === "Enter") {
+      const b = $("actions").querySelector("button"); if (b) b.click();
+    } else if (mode === "libre" && !answered && e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      reveal();
+    }
+  }
+});
+
+refreshHome();
+</script>
+</body>
+</html>

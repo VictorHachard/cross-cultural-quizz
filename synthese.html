@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-cultural negotiation : synthèse pour le QCM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2e8;--card:#fff;--ink:#1d1b18;--mute:#6b645a;--line:#e3dccd;--acc:#c2410c;--acc2:#0f766e;--soft:#fdf0e6;--good:#15803d;--bad:#b91c1c}
+[data-theme=dark]{--bg:#16140f;--card:#211e18;--ink:#eee7da;--mute:#a79e8f;--line:#3a352c;--acc:#fb923c;--acc2:#2dd4bf;--soft:#2b2219;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
+h2{font-size:1.7rem;margin:0 0 .4em}h3{font-size:1.2rem;margin:1.4em 0 .4em}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 14px;overflow-x:auto;white-space:nowrap}
+.top a{font-size:.82rem;text-decoration:none;color:var(--ink);padding:4px 9px;border-radius:99px}
+.top a.on{background:var(--acc);color:#fff}
+.top button{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);z-index:30;width:0}
+main{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+.hero{padding:34px 0 10px}.hero .k{font:600 .8rem 'JetBrains Mono',monospace;color:var(--acc);letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:2.4rem;margin:.2em 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin:22px 0}
+.tag{display:inline-block;font:600 .72rem 'JetBrains Mono',monospace;background:var(--soft);color:var(--acc);padding:2px 8px;border-radius:6px;margin-right:4px}
+.callout{border-radius:12px;padding:12px 16px;margin:14px 0;border-left:5px solid}
+.callout b:first-child{display:block}
+.idea{background:#eef5dc;border-color:#4f7a00}.warn{background:#fff3dc;border-color:#b26a00}.analogy{background:#e6eefb;border-color:#2f5fb3}.keep{background:var(--soft);border-color:var(--acc)}
+[data-theme=dark] .idea{background:#1f2a12}[data-theme=dark] .warn{background:#2e2310}[data-theme=dark] .analogy{background:#152035}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:10px 0}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:1.8rem}section{padding:18px}}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.box h4{margin:0 0 4px;font-family:Fraunces,serif}
+details.sc{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
+details.sc summary{cursor:pointer;padding:10px 14px;font-weight:600}
+details.sc summary::marker{color:var(--acc)}
+details.sc div{padding:0 14px 12px}
+details.sc .ans{border-top:1px dashed var(--line);padding-top:8px;color:var(--acc2)}
+ul{padding-left:1.2em}li{margin:2px 0}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:var(--bg)}
+.q .opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.q .opt.ok{border-color:var(--good);background:#dcfce7;color:#14532d}.q .opt.ko{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+.q .opt.pick{border-color:var(--acc);outline:2px solid var(--acc)}
+.q .ex{margin-top:8px;font-size:.92rem;display:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.map{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.map a{flex:1 1 200px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.map a b{color:var(--acc);font-family:'JetBrains Mono',monospace;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fc{perspective:800px;height:130px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);font-size:.9rem}
+.fc .f{background:var(--card);font-weight:600}.fc .b{background:var(--soft);transform:rotateY(180deg)}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stat small{display:block;font:600 .68rem 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase}
+.stat span{font:600 1.2rem 'JetBrains Mono',monospace}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2)}
+.mute{color:var(--mute)}
+.chipset button{margin:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.88rem}
+.chipset button.ok{background:#dcfce7;border-color:var(--good);color:#14532d}.chipset button.ko{background:#fee2e2;border-color:var(--bad);color:#7f1d1d}
+footer{text-align:center;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav class="top" id="nav">
+ <a href="index.html">← Quiz</a>
+ <a href="#plan">Plan</a><a href="#intro">1 Intro</a><a href="#context">2 Contexte</a><a href="#diff">3 Différences a–c</a><a href="#religion">3d Religion</a><a href="#gender">3e Genre</a><a href="#trust">3f–g Trust/Face</a><a href="#silent">3h Silent language</a><a href="#culture">4 Culture</a><a href="#hofstede">5 Hofstede</a><a href="#lewis">6 Lewis</a><a href="#nego">7 Négociation</a><a href="#wursten">8 6 groupes</a><a href="#cheat">Fiche</a><a href="#train">Entraînement</a><a href="#exam">Examen blanc</a>
+ <button id="theme" aria-label="Mode sombre">🌙</button>
+</nav>
+<main>
+
+<div class="hero" id="plan">
+ <div class="k">HEH Mons · Cross-cultural negotiation · Ph. Parmentier · 2026-2027</div>
+ <h1>Trade between cultures : tout le cours en une page</h1>
+ <p>Les 607 slides résumées dans l'ordre du prof, avec <b>tous les cas pratiques</b> (cross-cultural scenarios), puis un entraînement et un <b>examen blanc de 20 QCM</b>. Les termes clés restent en anglais, comme sur les slides, parce que l'examen sera très probablement en anglais.</p>
+ <div class="callout warn"><b>🎯 Stratégie pour un QCM de 20 questions sans points négatifs</b>
+ <ul>
+  <li><b>Ne laisse jamais une question vide</b> : sans point négatif, une réponse au hasard ne peut que te rapporter des points.</li>
+  <li>Le prof aime <b>les pays dans les cases</b> : quel pays est monochronic, high context, affective trust, multi-active, « Great Family »… Apprends les listes de pays (la fiche finale les regroupe).</li>
+  <li>Les <b>scénarios</b> (Roger au Japon, Fred à Lisbonne…) font des questions toutes prêtes : « quel concept explique ce cas ? ».</li>
+  <li>Retiens aussi les <b>chiffres et les noms</b> : 55/38/7, Hofstede (5 + 1 dimensions), Lewis (3 groupes), Wursten (6 groupes), Trompenaars, Salacuse, Verluyten.</li>
+ </ul></div>
+ <div class="map">
+  <a href="#intro"><b>1</b>Globalisation et compréhension mutuelle</a>
+  <a href="#context"><b>2</b>Communication : high / low context</a>
+  <a href="#diff"><b>3a–c</b>Status, time, attitudes towards action</a>
+  <a href="#religion"><b>3d</b>Religions d'Asie, publicité, superstitions</a>
+  <a href="#gender"><b>3e</b>Gender</a>
+  <a href="#trust"><b>3f–g</b>Trust, face, guanxi</a>
+  <a href="#silent"><b>3h</b>Silent language (13 sous-points)</a>
+  <a href="#culture"><b>4</b>What is culture ?</a>
+  <a href="#hofstede"><b>5</b>Hofstede : 6 dimensions</a>
+  <a href="#lewis"><b>6</b>Lewis model</a>
+  <a href="#nego"><b>7</b>Négociation : Salacuse, Trompenaars</a>
+  <a href="#wursten"><b>8</b>Les 6 groupes culturels (Wursten)</a>
+ </div>
+ <p class="mute">Les vidéos ne sont pas dans le PDF. Je ne les ai donc pas résumées, mais les slides qui les entourent le sont.</p>
+</div>
+
+<!-- 1 -->
+<section id="intro">
+<span class="tag">Partie I–IV.1</span><h2>1. Globalisation : se comprendre est une priorité</h2>
+<p>La globalisation accélère les contacts (au travail, en voyage, en famille). Internet fait du lieu de travail un <b>melting pot</b> de cultures. On y rencontre donc des <b>miscommunications</b> qui créent des conflits inutiles, d'où l'intérêt de la communication interculturelle pour <b>gérer la diversité</b>.</p>
+<p><b>Ce qui nous empêche de comprendre l'autre :</b> notre culture, nos coutumes, notre milieu social, nos <b>biais</b> et nos <b>stéréotypes</b>, qui servent à « justifier le rejet de l'Autre ». Rencontrer quelqu'un de différent dérange : je me prends pour le centre du monde et je range l'autre dans des catégories.</p>
+<div class="grid2">
+ <div class="box"><h4>🇧🇪 Belgique ↔ Maghreb</h4>Les échanges baissent alors que les Belges ont des atouts : ils parlent français, les Arabes les apprécient pour leur simplicité, ils n'ont pas de passé colonial dans la région, ils sont pragmatiques et techniquement compétents. <b>Pourquoi ?</b> Contrairement aux <b>Italiens</b>, les Belges ne comprennent pas vraiment la façon de travailler des Arabes. C'est un <b>problème culturel</b>.</div>
+ <div class="box"><h4>🇫🇷 Entreprise franco-vietnamienne</h4>« Les Vietnamiens sont-ils hypocrites ? » Non. Le manager français attend que son équipe formule les problèmes <b>directement</b>, mais pour les Vietnamiens <b>sauver la face</b> passe avant. Ils ne sont pas hypocrites : <b>ils communiquent autrement</b>.</div>
+</div>
+<div class="callout keep"><b>📝 Les 3 facteurs qui amplifient un clash culturel</b>
+Les deux parties : (1) s'appuient <b>uniquement sur leur propre culture</b> pour communiquer ; (2) <b>ne savent pas</b> que le clash a une origine culturelle ; (3) croient à la <b>supériorité de leur culture</b>.</div>
+</section>
+
+<!-- 2 -->
+<section id="context">
+<span class="tag">IV.2</span><h2>2. Communiquer : la communication et le contexte</h2>
+<p>On vit avec la « fiction nécessaire » que les mots ont un sens précis et que le récepteur reçoit clairement le message (exemple du mot <i>TABLE</i> : chacun imagine une table différente). Le mécanisme de communication comprend <b>3 éléments</b> :</p>
+<ol><li><b>Une partie du message n'est pas verbale.</b></li><li><b>Un feedback est nécessaire</b> pour vérifier ou préciser le message. Communiquer, ce n'est pas seulement parler, c'est aussi <b>écouter et observer</b>.</li><li><b>La communication dépend du contexte</b> (lieu, personnes, âge, genre, vêtements, statut social…), et ce contexte l'influence <b>sans que les gens s'en rendent compte</b>. Exemples de biais : un jeune interlocuteur est-il fiable ? et un vieux ? Faut-il bien connaître ses interlocuteurs pour parler affaires ?</li></ol>
+<h3>High context vs low context (Edward T. Hall)</h3>
+<div class="tw"><table><tr><th></th><th>High context = messages implicites</th><th>Low context = messages explicites</th></tr>
+<tr><td>Comment</td><td>Sous-entendus (innuendos), <b>silences</b>, non-dits, on s'appuie sur le <b>capital relationnel</b></td><td>Être <b>précis</b>, technique, donner un maximum d'information, argumentation <b>logique et rationnelle</b></td></tr>
+<tr><td>Exemples</td><td>Japon, Chine, pays arabes, Asie en général</td><td>USA, Allemagne, pays scandinaves, Suisse</td></tr>
+<tr><td>Temps</td><td>Peu de valeur <b>économique</b> au temps</td><td>« Time is money »</td></tr>
+<tr><td>Accord</td><td>Oral, engagement personnel (« my word is my bond »)</td><td>Écrit nécessaire</td></tr></table></div>
+<p>Au Japon, on apprend à <b>décoder finement les signes</b> et à adapter son attitude. <b>La politesse est un outil d'harmonie sociale</b> : quelqu'un de trop familier montre qu'il ne cherche pas l'harmonie.</p>
+<div class="callout analogy"><b>🧠 Moyen mnémotechnique</b>High context = « <b>H</b>ints » (indices) : le sens est dans le contexte. Low context = « <b>L</b>iteral » : le sens est dans les mots.</div>
+<h3>Scénarios</h3>
+<details class="sc"><summary>Marc, hôtel au Japon : pas d'internet dans sa chambre</summary><div>On lui répète « vous pouvez consulter vos mails à la réception ».<p class="ans">Personne ne voulait lui dire <b>NON</b>, la connexion ne marche pas dans la chambre. <b>High context</b> : on évite le refus direct.</p></div></details>
+<details class="sc"><summary>Roger Brown (Seattle) vend du contreplaqué à Tokyo : silence de 30 secondes</summary><div>Exaspéré, il demande « voulez-vous que je répète l'offre ? ». Les négociations sont bloquées.<p class="ans">Les Japonais ont du mal à dire non. Ils répondent de façon conditionnelle, changent de sujet, posent une contre-question… ou <b>se taisent</b>. Le <b>silence</b> est ce que les Américains gèrent le plus mal. Conseil : <b>attendre la fin du silence</b>, puis revenir avec une autre proposition ou une question.</p></div></details>
+</section>
+
+<!-- 3 a-c -->
+<section id="diff">
+<span class="tag">IV.3 a–c</span><h2>3. Différences culturelles (a, b, c)</h2>
+<p class="mute">Le plan du prof : a) Personalization vs depersonalization · b) Time · c) Attitudes towards action · d) Religion · e) Gender · f) Trust · g) Face · h) Silent language.</p>
+
+<h3>a) Personalization vs depersonalization : ce que l'autre <i>fait</i> ou ce qu'il <i>est</i></h3>
+<p>Y a-t-il des <b>groupes</b> ? Selon quels critères (liens du sang, région de naissance, clan, religion, ethnie, anciens d'un MBA, mathématiciens…) ? Quels sont les <b>rites pour y entrer</b> ?</p>
+<ul><li>Les <b>Arabes</b> ressentent beaucoup de culpabilité quand ils trahissent les attentes du groupe (décevoir leurs parents, surtout leur mère). Beaucoup d'Arabes vivant à l'étranger culpabilisent d'avoir quitté leur pays.</li>
+<li><b>Cas de l'alcool</b> : tu reçois deux interlocuteurs arabes qui boivent de l'alcool, mais devant l'autre ils refuseront probablement. <b>N'insiste pas</b> et ne fais surtout pas de remarque (« ah, c'est nouveau, la semaine dernière… »). Dans l'islam, montrer qu'un interdit n'est pas absolu peut être plus grave que de ne pas le respecter soi-même. Par conformisme et peur du regard de l'autre, chacun évite de s'exposer.</li>
+<li>Si on ne peut pas appartenir à un groupe : <b>ne pas imiter</b> son comportement, ne pas forcer l'entrée. On peut communiquer <b>en assumant sa différence</b>.</li></ul>
+<div class="tw"><table><tr><th colspan="3">Trompenaars &amp; Hampden-Turner : comment on voit le <b>statut</b></th></tr>
+<tr><th>Achievement (ce que tu fais)</th><td>On vaut par sa <b>performance</b>, peu importe qui on est</td><td><b>USA, Canada, Australie, Scandinavie</b>. Stratégie : récompenser la performance, titres seulement si utiles</td></tr>
+<tr><th>Ascription / status (ce que tu es)</th><td>Pouvoir, titre et position comptent et définissent le comportement</td><td><b>France, Italie, Japon, Arabie saoudite</b>. Stratégie : utiliser les titres, respecter l'autorité, ne pas « humilier » un supérieur</td></tr></table></div>
+<details class="sc"><summary>Fred Wagner (Baltimore) présente à Francfort : parle allemand, blagues pour détendre… échec</summary><div><p class="ans">Deux erreurs : (1) son <b>âge</b> : les managers allemands sont plus âgés, un jeune est vu comme inexpérimenté ; (2) les <b>blagues</b> pour créer une ambiance détendue sont jugées <b>déplacées</b> dans un cadre d'affaires allemand.</p></div></details>
+
+<h3>b) Comment on voit le temps</h3>
+<p>Ponctualité, capacité à se projeter, idée que le temps se « perd » : tout est relatif. Le temps est-il rare ou abondant ? « Time is money ? »</p>
+<ul><li>Les sociétés à <b>messages implicites</b> (high context) donnent peu de valeur <b>économique</b> au temps. Les sociétés à <b>messages explicites</b> lui en donnent beaucoup.</li>
+<li><b>Chine</b> : la ponctualité est <b>vitale</b>, être en retard est une faute grave. On part <b>avant</b> ses homologues chinois à la fin d'une réunion. Les Chinois arrivent parfois en avance pour montrer leur sérieux. Mais arriver en avance à un <b>repas</b> est impoli (tu as l'air affamé).</li>
+<li><b>Durée des négociations</b> : au <b>Japon</b>, il faut un <b>consensus total</b>, d'où de très longues discussions, mais une fois la décision prise, le projet est mené <b>très vite</b>. Dans les <b>pays arabes</b>, les <b>émotions</b> dominent : si le courant passe, l'idée peut être acceptée très vite, mais le contrat sera exécuté plus tard, sans échéance précise.</li>
+<li>Le temps du négociateur ne signifie <b>rien</b> pour l'autre partie. Il faut faire du temps <b>un allié</b>, pas un obstacle.</li></ul>
+<div class="tw"><table><tr><th>Monochronic (« société de l'agenda »)</th><th>Polychronic</th></tr>
+<tr><td>Une chose à la fois, dans un délai fixé</td><td>Plusieurs choses à la fois</td></tr>
+<tr><td>Concentré sur le travail</td><td>Facilement distrait</td></tr>
+<tr><td>Prend les engagements de temps au sérieux</td><td>Engagements de temps pris à la légère</td></tr>
+<tr><td>Engagé envers le <b>travail</b></td><td>Engagé envers les <b>personnes</b></td></tr>
+<tr><td>Respecte la propriété privée, prête et emprunte rarement</td><td>Prête et emprunte souvent</td></tr>
+<tr><td>Relations courtes</td><td>Relations pour la vie</td></tr>
+<tr><td><b>Occidentaux, USA</b></td><td><b>Bolivie, Inde</b> (banquier indien qui traite plusieurs dossiers et personnes à la fois), Amérique latine, monde arabe</td></tr></table></div>
+<p><b>Limites du comportement « agenda »</b> : le temps économique peut devenir inefficace ; on ne se projette plus (le présent prime) ; impatience ; on méprise tout ce qui a plus de 5 ans ; illusion de tout maîtriser ; le temps structuré peut devenir un <b>esclavage</b> individuel et collectif.</p>
+<p><b>Vie privée vs professionnelle</b> : en low context, elles sont <b>séparées</b> (les Français séparent beaucoup ; le dîner est réservé à la vie privée en Occident). En high context, elles se mélangent (les Japonais font des dîners d'affaires ; en Argentine, on raconte sa vie à des inconnus en soirée).</p>
+<p><b>Passé, présent, futur</b> : une culture <b>tournée vers le futur</b> (temps économique, monochronique) valorise projets et innovations, avec des contrats sur plusieurs années, aux délais précis et avec <b>clauses de pénalité</b>. Une culture <b>tournée vers le passé</b> fonctionne de façon plus institutionnalisée, et l'<b>innovateur dérange</b>. La <b>culture japonaise combine passé, présent et futur</b> (Nescafé l'a intégré dans ses pubs).</p>
+<details class="sc"><summary>Fred Gardener à Lisbonne : on l'a fait attendre 30 min, il arrive 40 min en retard au 3e rendez-vous</summary><div><p class="ans">La ponctualité dépend du <b>contexte social</b>. Au Portugal, une personne de <b>statut inférieur</b> ne fait jamais attendre une personne de statut supérieur ; une femme peut faire attendre un homme, pas l'inverse ; un aîné peut être en retard, pas un jeune. Fred (31 ans, vendeur) n'avait pas ce « droit ».</p></div></details>
+<details class="sc"><summary>Ken Quilty (Seattle) en Bolivie : le client répond au téléphone, son assistant entre, il sort 5 min…</summary><div><p class="ans">Pas un manque d'intérêt : les Américains sont <b>monochronic</b>, les Boliviens <b>polychronic</b> (plusieurs choses à la fois, horaires flexibles).</p></div></details>
+<details class="sc"><summary>Malaisie : rendez-vous à 10 h, le chauffeur frappe à 8 h 30 (« c'est une belle matinée ! »)</summary><div><p class="ans">En Malaisie, le temps est flexible : <b>« rubber time »</b>. Un rendez-vous peut avoir lieu après l'heure… ou avant.</p></div></details>
+<details class="sc"><summary>Pierce Howard (vins de Californie) à Shanghai : « mes vins plaisent au Japon, vous avez beaucoup en commun »</summary><div><p class="ans">Les Chinois, surtout à Shanghai, en veulent aux Japonais (bombardements et occupation pendant la Seconde Guerre mondiale) et voient la culture japonaise comme <b>dérivée de la leur</b>. Ne jamais comparer.</p></div></details>
+
+<h3>c) Attitudes envers l'action</h3>
+<p>Deux attitudes : le <b>pragmatisme</b> (« matter of facts »), et une vision <b>théorique</b> où les faits ne servent qu'à illustrer. Approche modeste, globale, provisoire : le savoir évolue, pas d'opinion absolue au quotidien.</p>
+<details class="sc"><summary>Stefan Phillips (compagnie aérienne US) à Dhahran : « Inshallah » à chaque problème, il devient fou</summary><div><p class="ans">Différence de <b>locus of control</b>. Aux USA, chacun est responsable de son destin et on peut agir sur le résultat. Dans le monde arabe, tout dépend de la <b>volonté d'Allah</b>. Les gens travaillent dur, mais savent que le résultat dépend d'Allah. Il fallait traduire <i>inshallah</i> par « si possible » et non par une façon de fuir ses responsabilités.</p></div></details>
+</section>
+
+<!-- religion -->
+<section id="religion">
+<span class="tag">IV.3 d</span><h2>3d. Religion</h2>
+<p>La religion façonne le mode de vie, les traditions et les valeurs : alimentation, boisson, logement et architecture, métiers et économie (lois, coutumes, politique), relations hommes-femmes, naissance et mort.</p>
+<div class="grid2">
+<div class="box"><h4>☯️ Taoïsme</h4>Fondé par <b>Lao Tseu</b>, il y a environ <b>2500 ans</b> (à la même époque que le confucianisme). C'est l'un des <b>3 piliers de la pensée chinoise</b> (avec le confucianisme et le bouddhisme). Il repose sur un principe à l'origine de tout, le <b>« Tao »</b>. Idées : la voie, la vertu, l'<b>absence d'action</b>, le <b>retour des choses à leur origine</b>. Il faut vivre en harmonie avec la nature (montagnes, forêts), une nature peuplée de démons, d'où les <b>talismans</b>.</div>
+<div class="box"><h4>📜 Confucianisme</h4>Fondé par <b>Confucius</b>, il y a environ 2500 ans. Influence en Chine, au Vietnam, au Japon et en <b>Corée du Sud (« sûrement le pays le plus confucéen »)</b>. C'est une <b>éthique</b> humaine, sociale et politique, un code moral. Liens : père-fils, loyauté maître-sujet, distinction homme-femme, <b>respect des aînés</b>, confiance entre amis. Concepts : <b>Guanxi</b> et <b>Face</b> (prestige social et confiance de la société dans l'intégrité d'une personne). Règles : les dirigeants doivent être <b>les plus compétents</b> ; chacun a un <b>rôle</b> qui, bien tenu, rend la société plus juste ; les réussites personnelles sont <b>subordonnées au groupe</b>.</div>
+<div class="box"><h4>☸️ Bouddhisme</h4><b>Impermanence</b> : l'Occident vit dans un monde de <b>permanence</b> (ce qui est vrai aujourd'hui le sera demain) ; pour les Asiens d'influence bouddhiste, il n'existe <b>pas de vérité éternelle</b>, tout change selon le contexte. Le Dalai Lama : « prouvez-nous que la réincarnation n'existe pas et nous arrêterons d'y croire ». Le Bouddha : « crois ce que tu vis plutôt que ce que je t'enseigne ». <b>Souffrance</b> : la vie est souffrance, à cause de l'<b>attachement</b>, lui-même causé par le déni de l'impermanence.</div>
+<div class="box"><h4>⛩️ Shintoïsme</h4>Religion originelle du Japon, qu'on ne trouve <b>qu'au Japon</b>. Animiste et chamanique. Le monde est peuplé d'esprits, les <b>kami</b> (soleil, mer, forêt, montagne, riz). La <b>déesse du soleil</b> est l'ancêtre de l'Empereur. Les montagnes sont des divinités (<b>mont Fuji</b>). Parfois nationaliste. <b>Aucune exclusivité</b> : on se marie shinto et chrétien, on travaille confucéen, on vit et meurt bouddhiste. Le <b>sumo</b> rejoue un combat entre deux kami (corde, toit du sanctuaire d'Ise, arbitres en tenue de prêtre).</div>
+</div>
+<ul><li><b>Japon, au quotidien</b> : sanctuaires <b>shinto</b> pour les naissances, les mariages et la prospérité ; temples <b>bouddhistes</b> pour la <b>mort</b> et l'éveil. Le shinto insiste sur la <b>pureté</b> (les premiers bains publics étaient dans les temples, d'où le sens de la propreté).</li>
+<li>Au Japon, il n'y a <b>pas de notion de révélation</b> (pas de loi transmise par Dieu). La religion est un « choix multiple » non imposé. <b>Conséquence en affaires</b> : comme il n'y a pas de vérité unique, les Japonais gardent les négociations <b>plus ouvertes</b> et tiennent mieux compte des avis différents.</li></ul>
+<div class="box"><h4>🕉️ Hindouisme</h4>Religion de loin la plus répandue en <b>Inde</b>. On la trouve aussi à Singapour, en Malaisie et en Indonésie (<b>Bali</b>).
+<ul><li><b>Responsabilité individuelle</b> : chacun naît avec un <b>karma</b>, une mission. On accepte son destin et on fait de son mieux, ce qui n'empêche pas de viser la réussite. Les Hindous ne sont <b>pas fatalistes, mais réalistes</b> (un malentendu occidental fréquent).</li>
+<li><b>Réincarnation</b> : la conscience survit et renaît selon les actes passés.</li>
+<li><b>Tolérance</b> : le <b>prosélytisme est interdit</b>, Jésus est vu comme un des avatars de Vishnou (mais il y a des conflits et des extrémistes).</li>
+<li><b>Trinité</b> : <b>Brahma = création, Vishnou = préservation, Shiva = destruction</b>. Ganesh (tête d'éléphant) est le fils de Shiva et Parvati. Rôle des femmes : le <i>stridharma</i> (se marier, avoir des enfants, s'occuper du mari).</li></ul></div>
+<h3>Religion, nudité et publicité</h3>
+<p>Ce qui est acceptable dans un pays peut choquer ailleurs, donc les marques doivent <b>adapter leurs campagnes</b> aux valeurs, normes et lois locales. Exemples : nudité acceptée au sauna et sur les plages naturistes en Allemagne, normale dans les bains traditionnels au Japon ; seins nus admis sur certaines plages en France ; tenue modeste encouragée en Inde (les représentations indécentes de la femme y sont interdites par la loi). La pub du parfum de <b>Beyoncé</b> a été interdite à la TV britannique <b>avant 19 h 30</b>. <b>Chanel</b> fait une version plus couverte pour le Japon. La religion sert aussi en pub pour transférer ses valeurs (pureté, confiance, paix), mais <b>avec prudence</b> : les perceptions varient, même au sein d'une religion (un clip accepté en Allemagne a été interdit à Singapour). L'Église catholique s'oppose à l'ouverture des magasins le dimanche.</p>
+<h3>Superstitions</h3>
+<ul><li><b>Thaïlande</b> : un astrologue choisit l'emplacement d'un bâtiment ; tout le bois doit venir de la <b>même forêt</b>.</li>
+<li><b>Mexique</b> : pique-niques dans les cimetières pour communiquer avec les morts.</li>
+<li><b>Chine</b> : on brûle des montres, smartphones et billets en papier pour les défunts ; on n'habille pas un mort en <b>rouge</b> (il deviendrait un fantôme) ; le <b>4</b> porte malheur ; on ne se lave pas les cheveux et on ne balaie pas le jour du Nouvel An (on chasserait la chance).</li>
+<li><b>Cadeaux à éviter en Chine</b> : objet tranchant (= couper la relation), chaussures (= malchance), mouchoir (= adieu définitif), <b>horloge ou montre (le pire tabou)</b>, poires (= séparation), fleurs coupées (= funérailles), parapluie (= rupture), miroirs (attirent les fantômes).</li>
+<li>Le <b>8</b> porte bonheur en Asie. Le cours affirme que c'est pour ça que l'Airbus s'appelle A380 et non A350. <span class="mute">(C'est l'explication du prof, à retenir telle quelle pour l'examen.)</span></li>
+<li><b>Inde</b> : la vache sacrée au milieu de la rue.</li></ul>
+</section>
+
+<!-- gender -->
+<section id="gender">
+<span class="tag">IV.3 e</span><h2>3e. Gender</h2>
+<p>Les cultures ont des biais sur la fiabilité d'un partenaire selon son <b>genre</b>, sa classe sociale et son âge. La place de l'homme et de la femme <b>varie selon la culture</b> et <b>évolue dans le temps</b>.</p>
+<div class="grid2"><div class="box"><h4>Japon vers 1550</h4>Pas de mise en commun des biens au mariage, droit d'acheter des terres, pas besoin d'être vierge, liberté de mouvement, possibilité de répudier le mari, avortement libre, amants permis, rôle financier actif, femmes samouraïs.</div>
+<div class="box"><h4>À partir de 1603</h4>Polygamie, plus de droits fonciers, inégalité légale, interdiction de la politique, paternalisme familial, perte de la liberté affective et sexuelle. Idéal <b>confucéen</b> : l'homme chef de famille, la femme dépendante, des rôles prédéfinis, des mariages arrangés jusqu'après 1945.</div></div>
+<ul><li>1913 : premier magazine féministe japonais. Après la Seconde Guerre mondiale, la discrimination recule, mais <b>70 % des femmes quittent leur emploi à la naissance du premier enfant</b>. Les femmes s'imposent par leur <b>douceur et une fausse naïveté</b>.</li>
+<li><b>Femme d'affaires occidentale au Japon</b> : (1) tenue professionnelle, ne pas attendre de faveurs ; (2) répondre <b>franchement</b> aux questions qui semblent personnelles ; (3) <b>jamais</b> d'attitude perçue comme séductrice. Si elle dirige : les hommes veilleront à ne pas perdre la face, ils obéiront si on ne les défie pas trop ; elle doit se faire présenter officiellement par sa hiérarchie comme la plus compétente.</li>
+<li><b>Monde islamique</b> : le mariage est un <b>devoir</b> ; l'homme verse une <b>dot</b> que la femme garde en cas de divorce (en Algérie, elle est de plus en plus chère et décourage les jeunes) ; la femme peut demander le divorce en théorie, mais certaines écoles juridiques le refusent et il y a la pression sociale. Les sphères sont définies : la femme décide du foyer et de l'éducation des enfants, l'homme pourvoit matériellement. La <b>famille</b> est le système de sécurité sociale. Une femme gagne du <b>statut avec l'âge</b> ; les mères (surtout de garçons) sont très respectées. Hommes et femmes se séparent souvent en soirée, et les deux préfèrent.</li>
+<li><b>Adaptations en Arabie saoudite</b> : <b>Starbucks</b> a retiré la sirène de son logo, <b>IKEA</b> a sorti un catalogue sans femmes, Givenchy a habillé son modèle, pub Silvikrin adaptée.</li>
+<li>Rôles traditionnels (pas des règles universelles, ça change) : au Japon, les hommes travaillent et les femmes tiennent la maison ; en Corée du Sud, l'homme est le chef de famille ; au Mexique, l'homme pourvoit ; en Italie, la femme s'occupe des enfants ; aux USA, l'homme doit être fort et cacher ses émotions. En Inde, la religion influence les rôles (l'homme gagne l'argent, la femme gère le foyer), mais beaucoup d'Indiennes ont aujourd'hui une carrière.</li>
+<li>Dans certains pays homophobes, être gay est un crime ou un péché.</li></ul>
+<details class="sc"><summary>Margaret Errington (avocate, San Francisco) à Osaka : on s'adresse à ses deux assistants</summary><div><p class="ans">Malgré leur éducation, les Japonaises n'ont pas accès aux postes élevés. Les négociateurs n'ont pas su cacher leur gêne de négocier avec une femme.</p></div></details>
+<details class="sc"><summary>Justin et Lorna en Arabie saoudite : le propriétaire entre sans parler à Lorna</summary><div><p class="ans">C'était une marque de <b>respect</b> : en l'absence du mari, parler à Lorna aurait été une <b>atteinte à sa vie privée</b>.</p></div></details>
+</section>
+
+<!-- trust / face -->
+<section id="trust">
+<span class="tag">IV.3 f–g</span><h2>3f. Trust · 3g. Face</h2>
+<p>Tout ce qui touche à la confiance s'exprime de façon <b>implicite</b> presque partout. Méfie-toi des grandes déclarations de « collaboration éternelle » en Asie.</p>
+<div class="grid2">
+<div class="box"><h4>🧠 Cognitive trust (la tête)</h4>Confiance dans les <b>compétences, réalisations et la fiabilité</b> de l'autre.<br><b>USA, Danemark, Allemagne, Australie, Royaume-Uni</b></div>
+<div class="box"><h4>❤️ Affective trust (le cœur)</h4>Proximité émotionnelle, empathie, <b>amitié</b>. Dans ces cultures, les deux confiances sont <b>tissées ensemble</b>.<br><b>Chine, Brésil, Arabie saoudite, Nigeria</b></div></div>
+<p><b>Si tu es « cognitif » face à des « affectifs »</b> : organise des repas, ne parle pas boulot pendant ces moments, ris avec eux, fais-toi des amis, trouve du temps pour socialiser, crée des liens personnels.</p>
+<h3>g) Face</h3>
+<p>Vivre ensemble suppose un code : <b>sauver la face</b>. Pour qu'une personne puisse vivre en société, on <b>accepte l'image qu'elle revendique</b> et on <b>ne relève pas ses erreurs</b>. Sinon, impossible de garder (ou de reprendre) la relation. En <b>Chine</b>, perdre la face est bien plus qu'être gêné : on ne peut plus jouer son rôle en société, ce qui peut aller jusqu'au <b>suicide</b>. Ce que pense un Chinois lui est propre : personne ne peut lui demander de s'expliquer. Mais perdre la face n'est <b>pas une peur purement chinoise</b> : elle existe partout où l'on s'identifie à l'image qu'on a dans un groupe. Laisser l'autre sauver la face est une <b>diplomatie qui s'apprend</b>.</p>
+<details class="sc"><summary>Jim Ellis dans une usine en Corée : « il n'y a aucun problème », et le seul problème signalé l'est en fin de journée</summary><div><p class="ans">Les Asiens valorisent l'<b>harmonie</b> et évitent le conflit. Admettre un échec, c'est <b>perdre la face</b> : <b>signaler</b> un problème est plus grave que le problème lui-même. Les mauvaises nouvelles se disent <b>en fin de journée</b>, pour avoir la soirée pour restaurer son estime de soi.</p></div></details>
+<details class="sc"><summary>Manager belge en Thaïlande : il explose devant tout le monde contre sa secrétaire en retard, elle démissionne</summary><div><p class="ans">3 erreurs : (1) critiquer <b>devant les autres</b> (perte de face) ; (2) montrer ses <b>émotions</b> au travail ; (3) critiquer <b>directement</b>.<br><b>Les 3 solutions de Verluyten</b> : <b>flouter l'émetteur</b> (passer par un ami ou un collègue) ; <b>flouter le récepteur</b> (parler du problème à tout le groupe) ; <b>flouter le message</b> (cas hypothétique, question indirecte : « tu habites toujours loin ? », « comment va le bébé ? », voire des éloges excessifs).</p></div></details>
+<h3>Le Guanxi (關係)</h3>
+<p>Pour les Chinois, l'environnement est hostile : on ne survit pas sans amis, et un ami est quelqu'un à qui on demande conseil, fiable toute la vie. Le guanxi est le réseau (amis, connaissances, anciens élèves, famille, fournisseurs, clients, membres d'un club…).</p>
+<div class="grid3"><div class="box"><h4>1° Bilatéral</h4>La société confucéenne repose sur les relations personnelles et les obligations qui en découlent. Les deux parties <b>échangent des faveurs</b>. Le guanxi est <b>individualiste et utilitaire</b>.</div>
+<div class="box"><h4>2° Déséquilibré</h4>Il relie des personnes de <b>statuts différents</b> et tend à <b>favoriser le plus faible</b>. Celui qui donne plus qu'il ne reçoit gagne du <b>prestige</b>. Qui ne rend pas la faveur <b>perd la face</b> et est exclu du guanxi.</div>
+<div class="box"><h4>3° Réseau nécessaire</h4>Les faveurs comptent souvent <b>plus que les règles explicites</b> : un guanxi efficace contourne le système formel qui « ne marche pas ».</div></div>
+<p><b>Les problèmes du guanxi</b> : il repose sur des personnes (qui changent de poste) ; les Chinois <b>exagèrent</b> l'importance de leur réseau ; ton contact ne l'utilisera pas forcément pour toi.<br><b>Face et guanxi</b> : permettre à quelqu'un de sauver la face augmente son statut dans le groupe et l'<b>oblige à rendre la faveur</b>. La face est <b>l'objet réel des échanges</b> qui nourrit le guanxi. <b>Renqing</b> = la distance émotionnelle entre les personnes. La Chine mêle tradition et méthodes occidentales, mais <b>les racines profondes de la culture restent</b>.</p>
+<details class="sc"><summary>Jeff Huberman offre des chocolats à 3 collègues en Colombie : ils ne les ouvrent pas et ne disent pas merci</summary><div><p class="ans">Il n'a rien fait de mal : en Colombie, on n'ouvre pas un cadeau tout de suite (pour ne pas paraître <b>avide</b>) et on ne le remercie souvent pas, mais il est apprécié.</p></div></details>
+</section>
+
+<!-- silent -->
+<section id="silent">
+<span class="tag">IV.3 h</span><h2>3h. Silent language (non-verbal)</h2>
+<div class="stat"><div><small>Body language</small><span>55 %</span></div><div><small>Voix</small><span>38 %</span></div><div><small>Sens des mots</small><span>7 %</span></div></div>
+<p><b>Le langage permet d'envoyer et de recevoir des messages ; le non-verbal permet de les interpréter.</b> Deux personnes d'une même culture interprètent silences, sous-entendus et gestes ; deux personnes de cultures différentes n'y arrivent pas, ou pire, les <b>interprètent mal</b>.</p>
+<p class="mute">Les 13 sous-points : 1 self-control · 2 body postures · 3 hand gestures · 4 face expressions · 5 proxemics · 6 physical contacts · 7 noise and tactile sensations · 8 greetings · 9 dining etiquette · 10 business cards · 11 symbolism and aesthetics · 12 taste and smell · 13 turn-taking</p>
+<div class="tw"><table><tr><th colspan="3">Trompenaars : comment on exprime ses émotions</th></tr>
+<tr><th>Emotional</th><td>On exprime ses émotions, même au travail</td><td><b>Italie, France, Espagne, Amérique latine</b>. S'ouvrir, utiliser l'émotion, langage corporel positif</td></tr>
+<tr><th>Neutral</th><td>On contrôle ses émotions, la raison prime</td><td><b>Royaume-Uni, Suède, Pays-Bas, Finlande, Allemagne</b>. Gérer ses émotions, « stick to the point », observer les réactions</td></tr></table></div>
+<ol>
+<li><b>Self-control</b> : les <b>Anglais</b> valorisent la maîtrise de soi.</li>
+<li><b>Posture</b> : elle informe sur le statut, la religion, la soumission (les Japonais s'inclinent). Pas de shorts courts en Inde, en Afrique ou dans les pays musulmans (couvrir épaules, poitrine et genoux). Au sauna (Turquie, Allemagne, Russie, Scandinavie), il est bizarre de ne pas être nu.</li>
+<li><b>Gestes</b> : en Grèce, la main ouverte doigts écartés (<b>mountza</b>) est une insulte. Le signe « OK » peut signifier OK, zéro, argent, homosexuel ou être très vulgaire selon le pays. Ne pas se moucher à table en Chine.</li>
+<li><b>Expressions du visage</b> : elles sont en grande partie <b>universelles et innées</b> (un bébé chinois a les mêmes qu'un bébé bruxellois), plus un héritage culturel. Le <b>sourire</b> peut signifier surprise ou gêne en Afrique, tristesse ou colère au Japon, faiblesse en Asie, et <b>« non » en Chine</b>. Le <b>regard</b> dans les yeux est très important pour les <b>Arabes et les Latino-Américains</b>. Les Américains évitent le regard mais murmurent leur approbation, les Britanniques regardent mais se taisent : chacun croit que l'autre ne l'écoute pas.</li>
+<li><b>Proxémie</b> (l'espace) : chaque culture a ses règles inconscientes. Un Grec s'approche et touche, le Britannique recule. Les <b>Arabes</b> se tiennent plus près que les Américains, parlent plus fort et se touchent plus. <b>Siège</b> : l'Occidental offre le plus confortable, l'Arabe offre celui qui permet de <b>contrôler toute la pièce</b>.</li>
+<li><b>Contacts physiques</b> : <b>high touch</b> (Méditerranéens, Arabes, Juifs) vs <b>low touch</b> (Anglais, Allemands, beaucoup de sociétés asiatiques). En Inde ou en Corée, les amis se tiennent par la main. En Malaisie et dans les pays islamiques, la <b>tête est sacrée</b> (ne pas tapoter la tête d'un enfant). S'embrasser en public peut mener en prison en Inde ou au Maroc.</li>
+<li><b>Bruit et sensations</b> : les Occidentaux ont du mal à se concentrer dans les salles de réunion asiatiques bruyantes.</li>
+<li><b>Symbolique et esthétique</b> : les couleurs prennent un sens par un processus culturel (le brun associé aux excréments, puis l'origine est oubliée et transmise par l'éducation et la pub). Le <b>rouge</b> a deux interprétations (sang = mort, ou sang dans les artères = vie), donc il faut l'utiliser avec prudence sur un emballage. Le <b>blanc</b> est la naissance en Occident mais le <b>deuil en Chine</b> ; le <b>noir</b> est la mort en Occident mais une couleur ordinaire en Chine ; noir et blanc sont le deuil au Cambodge. La « bonne » couleur d'un jus d'orange naturel dépend du pays. Une mauvaise interprétation donne une pub inefficace, choque la cible et crée une image négative difficile à changer. Outil : les <b>études qualitatives</b> (petit échantillon, discussions ouvertes, motivations profondes).</li>
+<li><b>Goût et odeurs</b> : les habitudes alimentaires varient (McDonald's à Xiamen, plats « étranges » en Chine, balut aux Philippines, fromage italien aux vers). Le <b>Grand Bond en avant</b> de Mao (fin des années 1950) a causé des famines, d'où l'idée que les Chinois mangent tout ce qui bouge.</li>
+<li><b>Turn-taking</b> : interrompre est acceptable, voire souhaité, dans certaines cultures ; dans d'autres on attend que l'autre ait fini ; dans d'autres encore, le <b>silence</b> entre deux interventions est la norme.</li></ol>
+<div class="tw"><table><tr><th colspan="2">Erreurs de marques à connaître</th></tr>
+<tr><td>Umbro « Zyklon »</td><td>Nom du gaz des camps nazis</td></tr><tr><td>Nike « Black and Tan »</td><td>Groupe paramilitaire britannique qui a commis des exactions en Irlande</td></tr>
+<tr><td>Drapeau du soleil levant sur une semelle</td><td>Rappelle l'impérialisme japonais, choque Chinois et Coréens</td></tr><tr><td>Adidas (Jeremy Scott), fausse chaîne</td><td>Vue aux USA comme une référence à l'esclavage</td></tr>
+<tr><td>Gerber (Nestlé) en Afrique</td><td>Bébé sur l'étiquette, alors qu'on y montre ce qu'il y a <b>dedans</b> (beaucoup ne savent pas lire)</td></tr><tr><td>Vicks en Allemagne</td><td>V se prononce F : mot vulgaire à connotation sexuelle</td></tr>
+<tr><td>Puma, baskets aux couleurs des Émirats</td><td>Montrer la semelle est une grave insulte dans les pays arabes</td></tr><tr><td>Mercedes « Bensi » en Chine</td><td>Signifie « se précipiter vers la mort »</td></tr></table></div>
+<details class="sc"><summary>Franz (Allemand) assis droit, Jim (Britannique) avachi dans sa chaise</summary><div><p class="ans">La position droite montre le <b>sérieux</b> de l'Allemand ; la posture de Jim veut <b>apaiser</b>. Chacun interprète mal l'autre, et la tension monte.</p></div></details>
+<details class="sc"><summary>Steve Reichs à Pusan (Corée) appelle son chef d'un index replié</summary><div><p class="ans">Normal aux USA, mais <b>obscène</b> en Corée.</p></div></details>
+<details class="sc"><summary>Eric Woodward à Milan se tire le lobe de l'oreille</summary><div><p class="ans">En Italie, c'est mettre en doute la virilité de quelqu'un (« il devrait porter une boucle d'oreille »).</p></div></details>
+<details class="sc"><summary>Un Britannique en Allemagne : « on me fixe dans le métro » / un manager US : « mes Japonais ne me regardent pas dans les yeux »</summary><div><p class="ans">La durée acceptable du regard varie : signe d'intérêt et d'honnêteté dans certaines cultures, <b>manque de respect</b> dans d'autres (Japon).</p></div></details>
+<details class="sc"><summary>Larry Ligo (Floride) au Brésil : on lui tapote le bras, il le retire brusquement</summary><div><p class="ans">Au Brésil, on <b>renforce ses idées par le toucher</b> (high touch). Il aurait dû faire pareil.</p></div></details>
+<details class="sc"><summary>Mark Watson recrute à Bangkok : les candidates se retirent</summary><div><p class="ans">Son style animé (gestes forts, voix forte) <b>intimide</b> les Thaïlandaises, plutôt timides, qui le voient en colère ou hors de contrôle.</p></div></details>
+<details class="sc"><summary>Ted Gross offre des casquettes vertes sur un salon à Hong Kong</summary><div><p class="ans">En Chine, « porter un chapeau vert » signifie que ta femme ou ta copine te trompe.</p></div></details>
+<details class="sc"><summary>Dr Susan Henry offre des tulipes violettes en Bolivie</summary><div><p class="ans">En Bolivie, les fleurs <b>violettes</b> sont réservées aux <b>funérailles</b>.</p></div></details>
+</section>
+
+<!-- culture -->
+<section id="culture">
+<span class="tag">Partie V</span><h2>4. Qu'est-ce que la culture ?</h2>
+<div class="callout analogy"><b>🧊 L'iceberg : les 3 niveaux de culture</b>
+<b>Visible</b> : le comportement quotidien (langage corporel, vêtements, façon de manger et de boire, mode de vie).<br>
+<b>Sous la surface</b> : les <b>valeurs et la morale sociale</b> (valeurs familiales, rôles sexuels, amitié).<br>
+<b>Au fond</b> : les <b>hypothèses culturelles de base</b> (religion, culture ethnique, identité nationale).</div>
+<ul><li>Les valeurs dominantes sont transmises par les <b>institutions sociales</b> (lois, famille, religion, éducation). Les grandes institutions (État, Églises, syndicats) influencent le marketing.</li>
+<li>La culture vient de : la nationalité, la profession, l'éducation, l'ethnie, la religion, la famille, l'entreprise, les valeurs personnelles, le groupe d'appartenance.</li>
+<li><b>Social Learning Theory (Bandura)</b> : on apprend les uns des autres par <b>observation, imitation et modélisation inconsciente</b>, dans une interaction continue entre facteurs cognitifs, comportementaux et environnementaux.</li>
+<li>La culture est une <b>« programmation mentale »</b>, souvent <b>inconsciente</b>, une règle du jeu implicite de la communication qui guide notre vie sociale, familiale et personnelle.</li>
+<li>Deux personnes de cultures différentes peuvent agir pareil, et certaines personnes s'écartent du type national. Il faut tenir compte des <b>cultures générationnelles</b> (en Chine, les jeunes employés diffèrent de leurs aînés) et du <b>métissage</b> lié à la globalisation.</li>
+<li><b>Stéréotypes</b> : à utiliser seulement comme <b>points de référence initiaux</b>, à mettre à jour et nuancer en permanence. La blague du paradis et de l'enfer vient d'<b>Usunier</b> (International Marketing, 1993) : le paradis, c'est des cuisiniers français, des mécaniciens allemands, des policiers anglais, des amants italiens, le tout organisé par les Suisses. « La Flandre n'est pas la Belgique et la Belgique est plus que la Flandre. »</li>
+<li>La culture d'une <b>ethnie</b> peut compter plus que l'appartenance nationale : Flandre, Basques, <b>Tamouls</b> du Sri Lanka (liés aux 55 millions de Tamouls du sud de l'Inde, opposés aux Cinghalais).</li>
+<li><b>L'étranger nous fait prendre conscience de notre propre culture.</b> L'habitant de Bombay ou le villageois d'Afrique de l'Ouest, entourés de langues et cultures multiples, en sont conscients ; l'Américain moyen, dans un environnement plus homogène, l'est moins.</li>
+<li><b>Link cultures</b> : les « bocaux » culturels ne sont pas homogènes. La culture catalane (France/Espagne) et l'Alsace sont des cultures de liaison, <b>excellentes pour exporter</b> d'une zone à l'autre.</li>
+<li><b>Climat</b> : chaque pays a son « nord » et son « sud ».</li></ul>
+<h3>Distinguer culturel et non culturel</h3>
+<p>Il y a 3 types de variables : <b>universelles</b>, <b>culturelles</b>, <b>individuelles</b>. Si un étranger te semble agressif en négociation : (1) il est exaspéré comme n'importe qui le serait (<b>universel</b>) ; (2) il veut s'affirmer ou intimider (trait <b>culturel acquis</b>) ; (3) il a mauvais caractère, au point de penser à changer de négociateur (<b>individuel</b>).</p>
+<h3>Respecter les coutumes : 3 groupes</h3>
+<div class="grid3"><div class="box"><h4>Impératives</h4>Elles <b>doivent</b> être respectées. Ex. : enlever ses chaussures dans une mosquée ou une maison (Maroc, Russie, Norvège, Malaisie, Japon…).</div><div class="box"><h4>Indifférentes</h4>Tu peux suivre ou non. Ex. : la coutume chinoise d'<b>aspirer bruyamment</b> (slurping).</div><div class="box"><h4>Exclusives</h4>Réservées aux <b>natifs</b> : les adopter serait anormal, ridicule, voire insultant.</div></div>
+<div class="callout idea"><b>💡 Le message du prof</b>On ne prend conscience de ses règles culturelles que face à des <b>contre-exemples</b> (« quel rustre ! » n'est souvent qu'une différence de règles informelles). S'adapter, oui, mais <b>sans excès, sans être un caméléon</b> : le partenaire attend quelqu'un d'ouvert qui cherche à comprendre. Comprendre une différence ne veut pas dire accepter ce qu'on juge inefficace.</div>
+</section>
+
+<!-- hofstede -->
+<section id="hofstede">
+<span class="tag">Partie VI</span><h2>5. Les dimensions culturelles de Geert Hofstede</h2>
+<p>Le <b>modèle 5-D</b> : PDI, IDV, MAS, UAI, LTO, scorés de 0 à 100, plus l'<b>Indulgence</b>, « the new one » (6e dimension). Le prof précise que Hofstede n'est qu'<b>une étude parmi d'autres</b>.</p>
+<div class="callout analogy"><b>🧠 Moyen mnémotechnique : « P-I-M-U-L-I »</b><b>P</b>ower distance · <b>I</b>ndividualism · <b>M</b>asculinity · <b>U</b>ncertainty avoidance · <b>L</b>ong-term orientation · <b>I</b>ndulgence.</div>
+<h3>1. Power distance (PDI)</h3>
+<p>Le degré d'égalité ou d'inégalité entre les personnes, et <b>à quel point l'inégalité de pouvoir est acceptée</b>.</p>
+<p><b>Hypothèse</b> : les pays de <b>basse latitude</b> ont une agriculture abondante, la menace vient des autres groupes, donc ils s'organisent avec une <b>autorité forte</b>. Là où la nature est moins favorable, l'industrie compense et le lien au pouvoir central est plus faible. La taille de la population et la richesse jouent aussi.</p>
+<div class="grid2"><div class="box"><h4>High PDI</h4>Pays méditerranéens, pays de l'ASEAN, Amérique du Sud. <b>Malaisie 104 (record)</b>, Inde 77, France 68, Belgique 65.</div><div class="box"><h4>Low PDI</h4>Océanie, Scandinavie, pays germaniques, anglo-saxons. <b>Autriche 11 (le plus bas)</b>, Danemark 18, Allemagne et Royaume-Uni 35.<br>Au travail : le supérieur respecte le subordonné, les reproches sont partagés, les managers socialisent avec leurs équipes, égalitarisme.</div></div>
+<details class="sc"><summary>« Qu'est-ce qu'un bon vendeur ? » Japon vs USA</summary><div><p class="ans">Le Japonais voit l'<b>acheteur en position forte</b> : le vendeur doit le satisfaire. L'Américain voit acheteur et vendeur <b>égaux</b>. Ce sont les <b>rapports de pouvoir</b> qui déterminent qui s'adapte : les cadres japonais s'adaptent aux USA. Un vendeur américain qui se comporte en égal au Japon paraît irrespectueux, et l'acheteur ferme poliment la porte, sans explication.</p></div></details>
+<h3>2. Individualism vs collectivism (IDV)</h3>
+<div class="tw"><table><tr><th>Collectiviste : le groupe prime</th><th>Individualiste : l'individu prime</th></tr>
+<tr><td><b>Japon, Chine, Afrique</b>, et dans une moindre mesure l'Amérique latine</td><td><b>USA, France, Allemagne</b>…</td></tr>
+<tr><td>Opinions déterminées par le groupe, <b>décisions par consensus</b> (inconvénient : plus lentes). Harmonie, loyauté, liens étroits (famille élargie), on se fond dans le groupe, on évite le conflit.</td><td>Il faut tenir compte de la <b>personnalité</b> du négociateur. Le « je », droits individuels, liens lâches, on s'occupe de soi et de sa famille proche, vie privée, embauche sur compétences et règles, promotion sur la performance.</td></tr>
+<tr><td>Un Chinois tient compte de <b>toute sa famille</b> avant d'acheter. La famille est une <b>unité de décision</b>.</td><td>Le consommateur décide seul ; mari et femme décident ensemble pour les gros achats.</td></tr>
+<tr><td>Pubs avec plus de <b>couleur</b> et de <b>familles et groupes</b> ; être seul = ne pas avoir d'amis</td><td>Pubs avec « You, We, I »</td></tr></table></div>
+<ul><li>La culture structure aussi l'espace (immeubles chinois, <i>tulou</i> du Fujian vs rue de classe moyenne américaine). Le <b>silence japonais</b> est lié au collectivisme.</li>
+<li><b>Maslow</b> (la satisfaction d'un besoin fait apparaître le besoin supérieur) : en culture collectiviste, l'<b>accomplissement de soi</b> est incompréhensible, et en Chine il est vu comme <b>égoïste</b> (ce qui compte, ce sont les devoirs envers la famille, les aînés et la société). La culture hindoue encourage un accomplissement de soi qui ne passe pas par la consommation (rejoindre l'univers, le Nirvana).</li>
+<li><b>Fidélité à la marque</b> : une culture collectiviste favorise la fidélité. Aux USA, le consommateur change de marque pour tester, faire jouer la concurrence et répondre aux promos. Selon le pays, il faut donc construire une clientèle fidèle, ou prendre sa part des clients infidèles.</li>
+<li>Le modèle de la « <b>famille élargie</b> » résiste malgré l'occidentalisation apparente (les Chinois expatriés restent liés à leur famille).</li>
+<li><b>Distribution</b> : aux USA et en Europe, les liens producteur-distributeur sont faibles (hypermarchés puissants, marques de distributeur), donc c'est facile à pénétrer. Au <b>Japon</b>, les liens sont forts (producteurs, grossistes, semi-grossistes, détaillants), mêlant affaires et émotions, donc <b>difficile à pénétrer</b>. Le marketing japonais repose sur la <b>sensibilité</b> et l'harmonie.</li></ul>
+<details class="sc"><summary>Bob Mitchell et M. Saade (industriel libanais) : « mon père va bien, je l'ai vu à la maison de retraite il y a quelques mois »</summary><div><p class="ans">Pour une société qui valorise énormément la famille, laisser son vieux père chez des inconnus est <b>inhumain</b>. S'il ne remplit pas ses obligations familiales, comment remplirait-il ses obligations envers ses partenaires ?</p></div></details>
+<details class="sc"><summary>Bill Nugent attend 1 h 15 à Riyad, d'autres hommes sont dans le bureau, on fait de la « small talk »</summary><div><p class="ans">Le temps est flexible ; la <b>small talk</b> autour d'un café construit la <b>confiance</b>, préalable indispensable. Les affaires relèvent du domaine <b>public</b> pour les Saoudiens, d'où d'autres personnes présentes. Conseil : <b>patience</b>.</p></div></details>
+<h3>3. Masculinity vs femininity (MAS)</h3>
+<p>Ce qui est masculin ou féminin varie selon la culture : au <b>Pakistan</b>, la plupart des secrétaires sont des hommes ; aux <b>Pays-Bas</b>, beaucoup d'hommes sont infirmiers ; en <b>Belgique</b>, la majorité des dentistes sont des femmes ; en <b>Afrique noire</b>, la majorité des commerçants sont des femmes ; il n'y a presque pas d'entrepreneuses au <b>Japon</b>, mais beaucoup aux Philippines et en Thaïlande.</p>
+<div class="tw"><table><tr><th>Masculinity : compétition</th><th>Femininity : consensus et qualité de vie</th></tr>
+<tr><td>Ambition, carrière, succès, argent, besoin d'exceller, <b>vivre pour travailler</b>, « big and fast are beautiful », admiration pour celui qui réussit, conflits acceptables, décision indépendante, rôles genrés différents. En famille : père dominant, mère soumise, les garçons s'affirment, les filles doivent plaire.</td><td>Qualité de vie, consensus, coopération, <b>travailler pour vivre</b>, « small and slow are beautiful », sympathie pour les plus faibles, égalité hommes-femmes, les hommes peuvent montrer leurs faiblesses, peu de stress, décision en groupe, modestie, intuition. Les gagnants sont vus avec <b>méfiance</b>, le succès est attribué à la <b>chance</b>. Aucun parent dominant.</td></tr>
+<tr><td>Pub : « Be the first », « Be the best »</td><td>Pub : douceur, understatement, « True refinement comes from within »</td></tr></table></div>
+<h3>4. Uncertainty avoidance (UAI)</h3>
+<p>À quel point les gens se sentent <b>menacés par les situations ambiguës</b>, et ont créé des croyances et institutions pour les éviter. Les réponses à l'incertitude touchent les autres (lois, règles, contrats), la nature (engrais, mécanisation, serres) et la mort (religion, sectes).</p>
+<div class="tw"><table><tr><th>Strong UAI</th><th>Weak UAI</th></tr>
+<tr><td>Anxiété, stress élevé, besoin intérieur de travailler dur, émotions acceptées, le conflit menace, besoin de consensus, peur de l'échec, besoin de lois et de règles, planification et contrôles serrés</td><td>Détente, stress faible, le travail dur n'est pas une vertu en soi, émotions non montrées, conflit et compétition acceptés, désaccord accepté, goût du risque, peu de règles, contrôle minimal</td></tr>
+<tr><td>Pub : explications, structure, tests, preuves scientifiques (« Test winner »)</td><td>Pub : seul le résultat compte</td></tr></table></div>
+<p>Belgique <b>94</b>, Russie 95 (très forts) ; Chine 30, Royaume-Uni et USA 35 (faibles).</p>
+<h3>5. Long vs short-term orientation (LTO)</h3>
+<div class="grid2"><div class="box"><h4>Long term</h4>Le monde est en <b>flux constant</b>, il faut toujours préparer l'avenir. <b>Hong Kong, Taïwan, Japon, Corée du Sud, Brésil</b>. Patience, relations ordonnées par statut, harmonie et stabilité, protéger sa face, sens de la honte (loyauté, relations longues), on <b>épargne</b>.</div>
+<div class="box"><h4>Short term</h4>Le monde est tel qu'il a été créé, et le passé fournit une boussole morale. <b>USA, Afrique de l'Ouest, Canada, Allemagne, Russie</b> (liste du slide). On valorise l'action ; trop de respect de la tradition freine l'innovation ; protéger la face freine les affaires ; on <b>dépense vite</b>.</div></div>
+<p class="mute">⚠️ Le slide classe l'Allemagne et la Russie en « short term », alors que dans les scores officiels de Hofstede elles sont plutôt « long term ». Pour l'examen, suis le slide du prof.</p>
+<h3>6. Indulgence vs restraint</h3>
+<p>La dimension la plus récente, qui porte sur « les bonnes choses de la vie ». <b>Restrained</b> : la vie est dure, le <b>devoir</b> (et non la liberté) est l'état normal. <b>Indulgent</b> : c'est bien d'être libre et de faire ce qu'on veut, les amis comptent, la vie a un sens.</p>
+<h3>Conséquences pour la publicité</h3>
+<div class="tw"><table><tr><th>Dimension</th><th>Pub</th></tr>
+<tr><td>Large PDI</td><td>Symboles de statut ; l'<b>aîné conseille le plus jeune</b></td></tr><tr><td>Small PDI</td><td>Le plus jeune conseille l'aîné (la fille conseille son père)</td></tr>
+<tr><td>Individualiste</td><td>« You, We, I »</td></tr><tr><td>Collectiviste</td><td>Des gens en groupe ; être seul = ne pas avoir d'amis</td></tr>
+<tr><td>Masculin / féminin</td><td>« Be the best » / « True refinement comes from within »</td></tr>
+<tr><td>Strong / low UAI</td><td>« Test winner », preuves / le résultat suffit</td></tr></table></div>
+<p>Le <b>cadre légal</b> du marketing varie aussi : nu, pubs pour enfants, tabac, alcool, femmes sur les affiches.</p>
+</section>
+
+<!-- lewis -->
+<section id="lewis">
+<span class="tag">Partie VII</span><h2>6. Le modèle de Lewis (« When Cultures Collide »)</h2>
+<div class="grid3">
+<div class="box"><h4>🔵 Linear-active</h4><b>Monde anglo-saxon, Europe du Nord, pays germaniques</b> (Allemagne, Suisse, USA, Royaume-Uni, Pays-Bas, Scandinavie).<br>Orientés <b>tâche</b>, grands planificateurs, <b>monochronic</b>, suivent l'agenda. Froids, factuels, décisifs.</div>
+<div class="box"><h4>🔴 Multi-active</h4><b>Europe du Sud, Méditerranée, Amérique du Sud, Afrique subsaharienne, monde arabe et Moyen-Orient, Inde et Pakistan, la plupart des Slaves</b>.<br>Émotifs, bavards, impulsifs, famille et relations d'abord, <b>polychronic</b>, ne suivent pas l'agenda.</div>
+<div class="box"><h4>🟡 Reactive</h4><b>Tous les grands pays d'Asie, sauf le sous-continent indien (hybride)</b> : Japon, Chine, Vietnam, Corée, Taïwan…<br><b>Bons auditeurs</b>, prennent rarement l'initiative, écoutent la position de l'autre avant de réagir. Courtois, conciliants.</div></div>
+<p><b>Traits des multi-actives</b> (liste du slide) : émotion, éloquence, persuasion, langage corporel expressif, importance de la religion et de la famille, sociétés à <b>faible confiance</b>, manque de ponctualité, éthique de travail variable, planification insuffisante, compassion, collectivisme, orientation relation, aversion pour l'administration, high touch, sociabilité, népotisme, sens de l'histoire.</p>
+<ul><li>Les individus s'écartent souvent du type national au travail : <b>ingénieurs et comptables → linear</b> ; <b>commerciaux → multi-active</b> ; <b>avocats et médecins → reactive</b>.</li>
+<li>Utilisé pour <b>évaluer des candidats</b> (questionnaire puis position dans le triangle) : affinités avec d'autres pays, écart à la norme nationale, compatibilité. Exemples : un groupe d'ingénieurs (personne ne serait à l'aise en Asie), des RH au centre du triangle (bien pour la médiation), et le candidat retenu pour diriger les ventes de glaces d'<b>Unilever en Amérique du Sud</b>, qui était <b>indien</b>.</li>
+<li>Conclusion : on a besoin des <b>trois types</b>, selon le poste.</li></ul>
+<div class="callout analogy"><b>🧠 Moyen mnémotechnique</b><b>L</b>inear = <b>L</b>iste (on coche l'agenda). <b>M</b>ulti = <b>M</b>éditerranée qui parle avec les mains. <b>R</b>eactive = <b>R</b>éfléchit et répond (écoute d'abord).</div>
+</section>
+
+<!-- nego -->
+<section id="nego">
+<span class="tag">Partie VIII</span><h2>7. Négocier dans un contexte interculturel</h2>
+<h3>Salacuse : 10 façons dont la culture affecte ta négociation</h3>
+<div class="tw"><table><tr><th>Facteur</th><th colspan="2">Spectre</th></tr>
+<tr><td>1. Goal</td><td>Contract</td><td>Relationship</td></tr><tr><td>2. Attitudes</td><td>Win/Lose</td><td>Win/Win</td></tr><tr><td>3. Personal style</td><td>Informal</td><td>Formal</td></tr><tr><td>4. Communication</td><td>Direct</td><td>Indirect</td></tr><tr><td>5. Time sensitivity</td><td>High</td><td>Low</td></tr><tr><td>6. Emotionalism</td><td>High</td><td>Low</td></tr><tr><td>7. Agreement form</td><td>Specific</td><td>General</td></tr><tr><td>8. Agreement building</td><td>Bottom up</td><td>Top down</td></tr><tr><td>9. Team organization</td><td>One leader</td><td>Consensus</td></tr><tr><td>10. Risk taking</td><td>High</td><td>Low</td></tr></table></div>
+<h3>Trompenaars : universalism vs particularism</h3>
+<p><b>Fons Trompenaars</b> est un théoricien néerlandais de la communication interculturelle, auteur avec Hampden-Turner du modèle des <b>7 dimensions</b> (dont on a vu achievement/ascription et neutral/emotional).</p>
+<div class="tw"><table><tr><th>Universalism</th><th>Particularism</th></tr>
+<tr><td>« Ce qui est bien est défini et s'applique <b>toujours et partout</b> » ; tous, même les amis, sont traités pareil</td><td>Les <b>relations</b> et les circonstances priment ; logique du cœur ; un « ami » ou un « frère » n'est pas traité comme les autres</td></tr>
+<tr><td>Les règles plutôt que les relations</td><td>Les relations plutôt que les règles</td></tr>
+<tr><td>Contrats juridiques facilement rédigés</td><td>Contrats facilement <b>modifiés</b></td></tr>
+<tr><td>Fiable = celui qui honore sa parole ou son contrat</td><td>Fiable = celui qui s'adapte aux réciprocités</td></tr>
+<tr><td>Une seule vérité, convenue</td><td>Plusieurs perspectives selon les participants</td></tr>
+<tr><td><b>« A deal is a deal »</b></td><td><b>« Relationships evolve »</b></td></tr>
+<tr><td>Le policier refuse un « cadeau » au barrage ; recours aux <b>tribunaux</b> ; risque de passer pour un bureaucrate inhumain</td><td>Il est logique qu'un policier mal payé demande une aide à un riche étranger</td></tr></table></div>
+<p>Scores d'universalisme : <b>Suisse 97 (max)</b>, USA 93, Australie 91, Pays-Bas 90, Allemagne 87, Pologne 74, France 73, Japon 68, Mexique 64, Inde 54, Chine 47, Russie 44, Corée 37, <b>Népal 36 (min)</b>. L'universalisme est plus fréquent dans les <b>cultures protestantes</b> (croyance en des lois du bien et du mal).</p>
+<h3>1) Conceptions différentes de l'accord</h3>
+<ul><li><b>Universaliste / low context</b> : un accord <b>écrit</b> est nécessaire, un accord oral ne vaut rien. Beaucoup d'<b>avocats</b> aux USA, contrats détaillés, possibilité de poursuivre. Un écrit est précis, durable, discutable et sert de rappel.</li>
+<li><b>Particulariste / high context</b> : l'accord est <b>oral</b>, c'est un engagement personnel (« <b>My word is my bond</b> »). Le <b>handshake contract</b> garde sa valeur là où une relation personnelle profonde (le <b>guanxi</b> en Chine) sécurise l'accord.</li>
+<li><b>Chine</b> : on passe beaucoup de temps à construire la relation ; les vraies négociations viennent <b>à la fin de la réunion</b> ; des clauses trop strictes <b>vexent</b> (elles suggèrent qu'on soupçonne l'autre de tricher).</li>
+<li>Quand l'accord est oral et pris en groupe, un document reste la meilleure base minimale, MAIS un contrat écrit non respecté <b>n'est pas une trahison</b>, et les clauses sont des <b>points de repère</b> qu'on peut remettre en question, pas de vrais engagements.</li></ul>
+<p class="mute">⚠️ Le slide 531 écrit « in most low-context countries, a contract may remain oral ». C'est une coquille : il s'agit des pays <b>high-context</b>, d'après tout le reste du cours.</p>
+<h3>2) Styles de négociation</h3>
+<div class="grid2"><div class="box"><h4>USA, France</h4>L'accord est un contrat qui définit <b>toutes les possibilités</b> selon la loi locale.</div><div class="box"><h4>Chine, Japon, Mexique, Angleterre</h4>L'accord est <b>implicite et global</b>, un « accord de principe ». On peut demander à modifier un contrat <b>déjà signé</b> si les conditions changent.</div></div>
+<p><b>Les tactiques du négociateur chinois</b> : laisser l'adversaire épuiser ses arguments ; se <b>fixer sur des points mineurs</b> pour tester ses nerfs ; <b>changer souvent d'interlocuteur</b> pour déstabiliser ; remettre en cause ce qui était acquis ; <b>feindre la rupture</b>.</p>
+<div class="tw"><table><tr><th colspan="2">Les concessions</th></tr>
+<tr><td>Japon</td><td>Concessions <b>globales, à la fin</b></td></tr><tr><td>Russie</td><td>N'aime pas concéder, c'est un <b>signe de faiblesse</b></td></tr>
+<tr><td>USA</td><td>Une concession <b>au début</b> est un gage de bonne volonté</td></tr><tr><td>Orientaux</td><td>Critiques envers les concessions faites d'entrée</td></tr>
+<tr><td>Belges</td><td>Habitués au <b>compromis</b>, vu positivement</td></tr></table></div>
+<h3>3) Le niveau de précision</h3>
+<p>L'acheteur qui se projette beaucoup dans le futur (low context) veut un engagement précis : <b>3 machines livrées à 9, 12 et 15 mois</b>. Le vendeur qui se projette peu (high context) dit « <b>entre 1 et 2 ans</b> ».</p>
+<h3>4) Attitudes pendant la négociation</h3>
+<ul><li><b>High context</b> : la relation doit devenir personnelle, le <b>« tour d'observation »</b> est long (on évalue personnalités, statuts, rôles, rites). Les négociateurs low context le vivent comme une perte de temps et veulent aller vite et viser des objectifs concrets.</li>
+<li>Accorder peu de valeur économique au temps est un <b>atout majeur</b> pour les Asiatiques et les Moyen-Orientaux face aux Occidentaux : <b>les Occidentaux font des concessions pour conclure plus vite</b>, les Orientaux sont naturellement patients.</li></ul>
+<div class="grid2"><div class="box"><h4>Distributive (« slicing the pie »)</h4>Partager le gâteau : ce qui est à moi n'est pas à toi, défense du territoire, la relation n'a <b>pas d'importance</b>, maximiser la valeur d'un seul deal. Win-lose.</div><div class="box"><h4>Integrative (« expanding the pie »)</h4><b>Win-win</b> : le résultat commun maximal, tourné vers l'avenir, pragmatique (attentes des négociateurs), on présuppose que l'homme est bon (confiance plus facile), la relation <b>compte</b>.</div></div>
+<h3>Processus de vente (J.-P. Coene, <i>Négociation internationale</i>, 2013)</h3>
+<div class="tw"><table><tr><th>Individualiste (6 étapes)</th><th>Collectiviste</th></tr>
+<tr><td>1 Prendre contact</td><td>Trouver l'<b>intermédiaire</b> (un ami commun) ; être accepté en tant que personne</td></tr>
+<tr><td>2 Établir la confiance</td><td>Établir une relation personnelle ; on ne parle pas affaires, on passe du temps ensemble</td></tr>
+<tr><td>3 Cerner les besoins · 4 Présenter l'offre</td><td>Discussion informelle (tout dans une même discussion), on cherche ce qui est intéressant</td></tr>
+<tr><td>5 Négocier le prix · 6 Finaliser</td><td>La commande ; « rien n'est définitif », « avez-vous autre chose à vendre ? »</td></tr></table></div>
+<h3>« Qu'est-ce qu'un bon vendeur ? » (stéréotypes du prof)</h3>
+<ul><li><b>Asie</b> : on attire l'attention sur des points <b>sans vouloir avoir raison</b>, pour que l'autre ne perde pas la face.</li><li><b>Italie</b> : on argumente pour conquérir, c'est la seule façon d'être pris au sérieux.</li><li><b>Suisse</b> : parler précisément, tes mots seront pris <b>au pied de la lettre</b>.</li><li><b>Royaume-Uni</b> : <b>soft selling</b> (ne pas insister). <b>Allemagne</b> : <b>hard selling</b> (très présent, reformuler, tests, échantillons, visites).</li><li><b>Mexique</b> : on insiste sur le <b>prix</b>. <b>Venezuela</b> : sur la <b>qualité</b>.</li></ul>
+<p>Conclusion du cours : « The world is a village ? » et la citation attribuée à <b>Darwin</b> : ce ne sont pas les plus forts ni les plus intelligents qui survivent, mais ceux qui <b>s'adaptent le mieux au changement</b>.</p>
+</section>
+
+<!-- wursten -->
+<section id="wursten">
+<span class="tag">Partie VIII</span><h2>8. Les 6 groupes culturels (Huib Wursten)</h2>
+<p>Wursten combine les <b>4 dimensions de Hofstede</b> : rapport au pouvoir (autorité, obéissance, hiérarchie) · individualisme (« je » ou « nous ») · masculinité (« mon bonheur d'abord » ou « j'ai besoin d'harmonie », solidarité) · incertitude (confiance en soi, garanties, <b>planning</b>). Source citée : Coene, 2013.</p>
+<div class="tw"><table><tr><th>Groupe</th><th>Pays clés</th><th>Mots-clés</th><th>Scores du slide (PDI / IDV / MAS / UAI)</th></tr>
+<tr><td><b>1. Contest</b> (concours)</td><td>USA, Royaume-Uni, Nouvelle-Zélande</td><td>compétition, indépendance, décentralisation, prise de risque</td><td>UK 35 / 89 / 66 / 35</td></tr>
+<tr><td><b>2. Diplomats</b></td><td>France, <b>Belgique</b>, Suisse romande, Italie, Pologne, Espagne</td><td>hiérarchie, règles, centralisation, fiabilité, formalité, analyse, <b>honneur</b>, bien-être</td><td>France 68 / 71 / 43 / 86 · <b>Belgique 65 / 75 / 54 / 94</b></td></tr>
+<tr><td><b>3. Network</b> (réseau)</td><td>Pays-Bas, Danemark, Suède, Norvège, Finlande</td><td><b>consensus</b>, coopération, décentralisation, prise de risque, bien-être, éthique sociale</td><td>Finlande 33 / 63 / 26 / 59 · Pays-Bas 38 / 80 / 14 / 53</td></tr>
+<tr><td><b>4. Well-oiled machine</b></td><td>Allemagne, Suisse alémanique, Autriche, Hongrie, Tchéquie</td><td>structure, indépendance, décentralisation, <b>procédures</b>, expertise, information, transparence</td><td>Allemagne 35 / 67 / 66 / 65</td></tr>
+<tr><td><b>5. Great Family</b> (grande famille)</td><td>Brésil, Russie, Turquie, Portugal, Guatemala, Corée du Sud, Maroc</td><td>hiérarchie, <b>loyauté</b>, centralisation, formalisme, procédures, respect, ordres implicites</td><td>Russie 93 / 39 / 36 / 95</td></tr>
+<tr><td><b>6. Social Pyramid</b> (pyramide sociale)</td><td>Singapour, Hong Kong, Chine, Thaïlande, Inde, Malaisie</td><td>hiérarchie, loyauté, centralisation, <b>harmonie</b>, flexibilité, communication <b>indirecte</b></td><td>Chine 80 / 20 / 66 / 30</td></tr></table></div>
+<div class="grid2">
+<div class="box"><h4>1. Contest</h4>N'aiment pas l'autorité, très individualistes, très masculins, n'ont pas peur de l'incertitude : des <b>compétiteurs</b>. Improvisation, confrontation, déstabilisation de l'adversaire, décisions rapides. <b>L'échec est positif</b> (on apprend de ses erreurs). Ils dominent le monde des affaires, mais leurs méthodes (management, formation, vente) ne conviennent pas toujours ailleurs. Une hiérarchie des convenances peut être tolérée.</div>
+<div class="box"><h4>2. Diplomats</h4>Sensibles, intuition ouverte sur le monde, créent des accords par de <b>longues discussions</b>, savent identifier leurs propres valeurs et les différences de l'autre (leur force). Besoin <b>vital de hiérarchie</b>, recherche de « l'homme providentiel », l'État ou le chef est responsable de tout. PDI et IDV élevés créent une <b>tension avec l'autorité</b>, ce qui explique leur sens de l'<b>honneur</b> : ils respectent « l'esprit » de l'ordre, pas « la lettre » (un Américain admire leur individualisme mais s'étonne qu'ils obéissent à un ordre douteux). Il est maladroit de prendre quelqu'un en faute en public. Besoin d'harmonie, bons au <b>compromis</b>, « ni trop ni trop peu ». <b>Peur de l'échec</b> = désavantage en négociation : ils ont besoin de préparation, d'analyse et d'instructions.</div>
+<div class="box"><h4>3. Network</h4>Peu sensibles à l'autorité (c'est l'individu qui compte), moins formels. Très individualistes mais <b>masculinité très faible</b> (Finlande 26) : recherche d'harmonie avec l'humain et la nature (consensus, écologie), on ne sacrifie pas les faibles. <b>Compromis belge</b> (chacun obtient quelque chose, peut être remis en cause) vs <b>consensus nordique</b> : on produit ensemble « le gris », puis chacun le défend sincèrement. Image : un <b>navire</b> dont tous les passagers partagent les mêmes valeurs ; l'arrivée d'un nouveau passager (toi) demande de longues discussions.</div>
+<div class="box"><h4>4. Well-oiled machine</h4>Goût de la <b>structure et de l'ordre, mais pas aveuglément</b> : un ordre illégal, injuste ou stupide peut être discuté. Très individualiste (un peu moins que les Belges). Moins besoin d'harmonie, <b>conflits acceptables</b>, besoin de compétition et de succès (voiture, vêtements, titre). Très sensible à l'incertitude : un délai de livraison supplémentaire est un problème, un changement de programme très gênant ; besoin de clarté et de précision.</div>
+<div class="box"><h4>5. Great Family</h4>Très sensibles à l'autorité (Russie 93) : inégalités évidentes, hiérarchie toute-puissante et inaccessible, obéissance, privilèges normaux. <b>Collectivisme sans mise en commun des ressources</b> : des normes imposées à tous, par tous ; autocontrôle collectif, hors du groupe c'est la loi de la jungle ; harmonie, <b>sauver la face</b>. Pour négocier : se faire <b>présenter</b>, prendre le temps, être accepté en tant que personne, patience, beaucoup de thé (ou de vodka), mériter la confiance. Tu découvriras la <b>loyauté</b>, une relation qui traverse le temps. Moins masculin : entretiens longs, visites fréquentes, négociations complexes. La Belgique (UAI 94) est à l'aise avec leur besoin de <b>garanties et de références</b>. Un bloc solide qui se protège.</div>
+<div class="box"><h4>6. Social Pyramid</h4>Des points communs avec la Great Family. Le <b>pouvoir ne se discute pas</b>, collectivisme très fort (Chine 20), importance du groupe et du réseau (<b>guanxi</b>) : cette culture « nous ignore » parce qu'on n'est pas du groupe. Collectivisme, obéissance et <b>affirmation masculine</b> : ils peuvent être « rebelles » hors des moments formels (« reprenez ce poisson pas frais »). Besoin de compétition et de succès pour l'estime de soi ; ne pas perdre la face ni la faire perdre. Le Chinois <b>ne semble pas connaître l'incertitude</b> (UAI 30) : il tente sa chance plus vite, et c'est ton <b>succès sur ton marché</b> qui l'intéresse, pas ta fiabilité.</div></div>
+<div class="callout analogy"><b>🧠 Moyen mnémotechnique</b>Contest = le <b>ring</b> anglo-saxon · Diplomats = les <b>Latins de l'Europe de l'Ouest</b> (dont nous, Belges) · Network = les <b>Nordiques</b> · Machine = le <b>monde germanique</b> · Great Family = la <b>Russie et ses « cousins »</b> lointains (Brésil, Turquie, Portugal, Maroc, Corée) · Pyramid = l'<b>Asie chinoise et indienne</b>.</div>
+</section>
+
+<!-- cheat -->
+<section id="cheat">
+<h2>📋 Fiche de révision : les pays dans les cases</h2>
+<div class="tw"><table>
+<tr><th>Concept</th><th>Côté A</th><th>Côté B</th></tr>
+<tr><td>Context (Hall)</td><td><b>High</b> : Japon, Chine, Arabes, Asie</td><td><b>Low</b> : USA, Allemagne, Suisse, Scandinavie</td></tr>
+<tr><td>Status (Trompenaars)</td><td><b>Achievement</b> : USA, Canada, Australie, Scandinavie</td><td><b>Ascription</b> : France, Italie, Japon, Arabie saoudite</td></tr>
+<tr><td>Émotions (Trompenaars)</td><td><b>Emotional</b> : Italie, France, Espagne, Amérique latine</td><td><b>Neutral</b> : Royaume-Uni, Suède, Pays-Bas, Finlande, Allemagne</td></tr>
+<tr><td>Règles (Trompenaars)</td><td><b>Universalism</b> : Suisse 97, USA 93, Australie, Pays-Bas, Allemagne</td><td><b>Particularism</b> : Népal 36, Corée 37, Russie 44, Chine 47</td></tr>
+<tr><td>Temps (Hall)</td><td><b>Monochronic</b> : Occident, USA</td><td><b>Polychronic</b> : Bolivie, Inde, Amérique latine, Arabes ; « rubber time » en Malaisie</td></tr>
+<tr><td>Trust</td><td><b>Cognitive</b> : USA, Danemark, Allemagne, Australie, Royaume-Uni</td><td><b>Affective</b> : Chine, Brésil, Arabie saoudite, Nigeria</td></tr>
+<tr><td>Touch</td><td><b>High</b> : Méditerranéens, Arabes, Juifs (Brésil)</td><td><b>Low</b> : Anglais, Allemands, beaucoup d'Asiatiques</td></tr>
+<tr><td>PDI</td><td><b>High</b> : Méditerranée, ASEAN, Amérique du Sud (Malaisie 104)</td><td><b>Low</b> : Scandinavie, germaniques, anglo-saxons, Océanie (Autriche 11)</td></tr>
+<tr><td>IDV</td><td><b>Collectivist</b> : Japon, Chine, Afrique, Amérique latine</td><td><b>Individualist</b> : USA, France, Allemagne</td></tr>
+<tr><td>LTO (slide)</td><td><b>Long</b> : Hong Kong, Taïwan, Japon, Corée du Sud, Brésil</td><td><b>Short</b> : USA, Afrique de l'Ouest, Canada, Allemagne, Russie</td></tr>
+<tr><td>Lewis</td><td colspan="2"><b>Linear</b> : anglo-saxons, nord, germaniques · <b>Multi</b> : sud, Méditerranée, Amérique du Sud, Afrique subsaharienne, Arabes, Inde, Pakistan, Slaves · <b>Reactive</b> : Asie (sauf Inde, hybride)</td></tr>
+<tr><td>Wursten</td><td colspan="2"><b>Contest</b> USA, UK, NZ · <b>Diplomats</b> FR, BE, CH-FR, IT, PL, ES · <b>Network</b> NL, DK, SE, NO, FI · <b>Machine</b> DE, CH-DE, AT, HU, CZ · <b>Great Family</b> BR, RU, TR, PT, GT, KR, MA · <b>Social Pyramid</b> SG, HK, CN, TH, IN, MY</td></tr>
+</table></div>
+<div class="grid2">
+<div class="box"><h4>Les noms à associer</h4><b>Hall</b> : high/low context, mono/polychronic · <b>Hofstede</b> : 5 dimensions + indulgence · <b>Trompenaars &amp; Hampden-Turner</b> : 7 dimensions (universalism, achievement, neutral/emotional…) · <b>Lewis</b> : linear, multi, reactive · <b>Wursten</b> : 6 groupes · <b>Salacuse</b> : 10 facteurs · <b>Verluyten</b> : blur sender, receiver, message · <b>Bandura</b> : social learning · <b>Usunier</b> : paradis et enfer · <b>Coene</b> : négociation internationale · <b>Maslow</b> : pyramide des besoins · <b>Lao Tseu</b> : taoïsme · <b>Confucius</b> : confucianisme</div>
+<div class="box"><h4>Les chiffres</h4>55 / 38 / 7 % · 2500 ans (Confucius, Lao Tseu) · 70 % des Japonaises quittent leur emploi au 1er enfant · 1550 / 1603 (femmes au Japon) · 1913 (1er magazine féministe japonais) · Malaisie PDI 104, Autriche 11 · Suisse universalisme 97, Népal 36 · Belgique UAI 94 · Beyoncé interdite avant 19 h 30 · 4 malchance, 8 chance · livraison 9/12/15 mois vs 1 à 2 ans</div></div>
+<h3>Flashcards (clique pour retourner)</h3>
+<div class="cards" id="cards"></div>
+</section>
+
+<!-- train -->
+<section id="train">
+<h2>🎯 Entraînement</h2>
+<h3>Jeu : dans quel groupe de Wursten ?</h3>
+<p>Un pays s'affiche ; clique sur son groupe.</p>
+<div class="box"><div style="font:700 1.5rem Fraunces,serif" id="wc">…</div><div class="chipset" id="wbtn"></div><div id="wfb" class="mute"></div><div class="stat"><div><small>Score</small><span id="wsc">0/0</span></div></div></div>
+<h3>Quiz par thème (correction immédiate)</h3>
+<p class="mute">Questions en anglais, comme à l'examen ; explications en français.</p>
+<div id="quiz"></div>
+</section>
+
+<!-- exam -->
+<section id="exam">
+<h2>📝 Examen blanc : 20 QCM</h2>
+<p>20 questions tirées au hasard, chronomètre, correction seulement à la fin. Comme demain : pas de points négatifs, donc réponds à tout.</p>
+<button class="btn" id="startExam">Lancer un examen blanc</button>
+<div id="examBox"></div>
+</section>
+
+<footer>Source : P. Parmentier, « Cross-cultural negotiation : Trade and negotiation between cultures », HEH Mons 2026-2027 (607 slides). Coquilles signalées : slide 531 (low au lieu de high context) ; classement LTO de l'Allemagne et de la Russie à prendre tel que le prof le donne.</footer>
+</main>
+
+<script>
+// ===== theme
+const root=document.documentElement;
+try{const t=localStorage.getItem('peda:cross:theme');if(t)root.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark'}catch(e){}
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('peda:cross:theme',root.dataset.theme)}catch(e){}};
+// ===== nav progress
+const links=[...document.querySelectorAll('#nav a')];
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(100*scrollY/(h.scrollHeight-innerHeight))+'%'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id],div.hero[id]').forEach(s=>io.observe(s));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ===== flashcards
+const FC=[["High context","Messages implicites, silences, sous-entendus, capital relationnel (Japon, Chine, Arabes)"],["Low context","Messages explicites, précis, techniques, logiques (USA, Allemagne)"],["Monochronic","Une chose à la fois, agenda, engagé envers le travail"],["Polychronic","Plusieurs choses à la fois, engagé envers les personnes (Bolivie, Inde)"],["Rubber time","Le temps flexible en Malaisie"],["Cognitive trust","Confiance de la tête : compétences, fiabilité (USA, Allemagne, Royaume-Uni)"],["Affective trust","Confiance du cœur : amitié, empathie (Chine, Brésil, Arabie saoudite, Nigeria)"],["Verluyten : 3 « blurs »","Flouter l'émetteur, le récepteur, le message"],["Guanxi : 3 traits","Bilatéral, déséquilibré (favorise le plus faible), réseau nécessaire"],["Renqing","La distance émotionnelle entre les personnes"],["55 / 38 / 7","Corps / voix / mots"],["Achievement vs ascription","Ce que tu fais (USA) vs ce que tu es (France, Japon)"],["Universalism","A deal is a deal, les règles avant les relations (Suisse 97)"],["Particularism","Relationships evolve, les relations avant les règles (Népal 36)"],["Hofstede : 6 dimensions","PDI, IDV, MAS, UAI, LTO + Indulgence"],["Lewis : 3 groupes","Linear-active, multi-active, reactive"],["Reactive","Asie (sauf Inde) : écoutent d'abord, réagissent ensuite"],["Wursten : 6 groupes","Contest, Diplomats, Network, Well-oiled machine, Great Family, Social Pyramid"],["Belgique (Wursten)","Diplomats : PDI 65, IDV 75, MAS 54, UAI 94"],["Trinité hindoue","Brahma création, Vishnou préservation, Shiva destruction"],["Shinto vs bouddhisme au Japon","Shinto : naissance, mariage · bouddhisme : mort"],["Coutumes : 3 types","Impératives (chaussures), indifférentes (slurping), exclusives (natifs)"],["Distributive vs integrative","Slicing the pie (win-lose) vs expanding the pie (win-win)"],["Salacuse : goal","Contract vs relationship"],["Iceberg : 3 niveaux","Comportements visibles, valeurs, hypothèses de base"],["Bandura","Social learning : observation, imitation, modélisation"]];
+const cw=document.getElementById('cards');
+FC.forEach(([f,b])=>{const d=document.createElement('div');d.className='fc';d.innerHTML='<div class="in"><div class="f">'+f+'</div><div class="b">'+b+'</div></div>';d.onclick=()=>d.classList.toggle('flip');cw.appendChild(d)});
+
+// ===== Wursten game
+const GROUPS=["Contest","Diplomats","Network","Well-oiled machine","Great Family","Social Pyramid"];
+const WC={"USA":0,"United Kingdom":0,"New Zealand":0,"France":1,"Belgium":1,"Italy":1,"Spain":1,"Poland":1,"Switzerland (French)":1,"Netherlands":2,"Denmark":2,"Sweden":2,"Norway":2,"Finland":2,"Germany":3,"Austria":3,"Hungary":3,"Czech Republic":3,"Switzerland (German)":3,"Brazil":4,"Russia":4,"Turkey":4,"Portugal":4,"Guatemala":4,"South Korea":4,"Morocco":4,"China":5,"Singapore":5,"Hong Kong":5,"Thailand":5,"India":5,"Malaysia":5};
+let wcur,wok=0,wn=0,wlock=false;
+const wb=document.getElementById('wbtn');
+GROUPS.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>{if(wlock)return;wlock=true;wn++;const r=WC[wcur];if(i===r){wok++;b.classList.add('ok');document.getElementById('wfb').textContent='✅ Exact !'}else{b.classList.add('ko');wb.children[r].classList.add('ok');document.getElementById('wfb').textContent='❌ '+wcur+' → '+GROUPS[r]}document.getElementById('wsc').textContent=wok+'/'+wn;setTimeout(nextW,1100)};wb.appendChild(b)});
+function nextW(){wlock=false;[...wb.children].forEach(b=>b.className='');document.getElementById('wfb').textContent='';const ks=Object.keys(WC);let k;do{k=ks[Math.floor(Math.random()*ks.length)]}while(k===wcur);wcur=k;document.getElementById('wc').textContent=k}
+nextW();
+
+// ===== question bank [q, options, correctIndex, explanation(FR), theme]
+const Q=[
+["According to the course, why did trade between Belgium and the Maghreb countries decline, unlike Italy's?",["The economic crisis","Belgians don't really understand the way Arabs work (a cultural problem)","Belgium's colonial past","Belgians don't speak French"],1,"Le prof dit : c'est un problème culturel. Les Belges ont pourtant des atouts (français, simplicité, pas de passé colonial dans la région).","intro"],
+["Which is NOT one of the factors that amplify a cultural clash?",["Both parties rely only on their own cultural background","They are unaware of the cultural origin of the clash","They believe in the superiority of their own culture","They use an interpreter"],3,"Les 3 amplificateurs : sa propre culture comme seule référence, ignorer l'origine culturelle du clash, croire à sa supériorité.","intro"],
+["In the French-Vietnamese company, the Vietnamese staff do not state problems directly because:",["They are hypocrites","Saving face matters more to them","They lack skills","They are lazy"],1,"Ils ne sont pas hypocrites, ils communiquent autrement : sauver la face passe avant.","intro"],
+["Which of these is one of the 3 elements of the communication mechanism?",["Part of the message is not verbal","Words always have a precise meaning","Feedback is useless","Context never matters"],0,"Les 3 éléments : une partie non verbale, le feedback nécessaire, la dépendance au contexte.","context"],
+["High-context communication is characterised by:",["Explicit, precise, technical messages","Implicit messages, innuendos, silences, relationship capital","Maximum information and logical argumentation","Written contracts"],1,"High context = implicite, avec sous-entendus, silences, non-dits et capital relationnel.","context"],
+["Roger Brown faced a long silence from Japanese executives. The best advice is:",["Repeat the offer louder","Wait out the silence, then come back with another proposal or a question","Lower the price immediately","Leave the room"],1,"Le silence est une façon japonaise de dire non indirectement. Il faut patienter, puis relancer avec une autre proposition ou une question.","context"],
+["Marc couldn't connect to the internet in his Japanese hotel room. Why did staff keep sending him to reception?",["The hotel had no internet","Nobody wanted to tell him directly 'NO, it doesn't work in the room'","Rooms are reserved for sleeping","He had not paid"],1,"High context : le Japon évite le refus direct.","context"],
+["In Trompenaars' 'status' dimension, which countries are typical ASCRIPTION (status) cultures?",["USA, Canada, Australia","France, Italy, Japan, Saudi Arabia","Scandinavia","Netherlands, Denmark"],1,"Ascription = on vaut pour ce qu'on est (titre, position). Achievement = USA, Canada, Australie, Scandinavie.","diff"],
+["Why was Fred Wagner's presentation in Frankfurt poorly received?",["He didn't speak German","His young age and his jokes to create a relaxed atmosphere","He forgot to bow","He arrived late"],1,"Les managers allemands sont plus âgés (jeune = inexpérimenté) et l'humour est déplacé dans un cadre d'affaires allemand.","diff"],
+["Fred Gardener arrived 40 minutes late in Lisbon after having been kept waiting. The Portuguese were displeased because:",["Portuguese are always punctual","A person of lower status should never keep a person of higher status waiting","Punctuality is a law in Portugal","He was a woman"],1,"La ponctualité dépend du contexte social (statut, sexe, âge) au Portugal.","diff"],
+["Which trait belongs to POLYCHRONIC people?",["Do one thing at a time","Take time commitments seriously","Are committed to people and build lifetime relationships","Rarely borrow or lend"],2,"Polychronic : plusieurs choses à la fois, engagé envers les personnes, prête et emprunte, relations pour la vie.","diff"],
+["Ken Quilty's Bolivian client kept interrupting their meeting. The best explanation:",["The client was not interested","Bolivians are polychronic","Bolivians are monochronic","It is a negotiating tactic"],1,"Américains monochronic, Boliviens polychronic.","diff"],
+["'Rubber time' is associated in the course with:",["China","Malaysia","Germany","Portugal"],1,"Le chauffeur malaisien arrive à 8 h 30 pour un rendez-vous à 10 h : le temps est élastique.","diff"],
+["In China, regarding time, which statement is TRUE according to the course?",["Being late is acceptable","You should leave the meeting before your Chinese counterparts","Arriving early to a dinner is polite","Punctuality is not important"],1,"La ponctualité est vitale en Chine ; on part avant ses homologues. Arriver en avance à un repas est impoli.","diff"],
+["In Japan, negotiations are long because:",["Emotions dominate","They require a total consensus","They don't care about the deal","Of the language barrier"],1,"Le consensus total prend du temps, mais l'exécution est ensuite très rapide. Dans les pays arabes, ce sont les émotions qui dominent.","diff"],
+["A future-oriented culture typically produces contracts that are:",["Oral and flexible","Multi-year, with precise deadlines and penalty clauses","Without deadlines","Renegotiated every week"],1,"Futur et temps économique : projets valorisés, contrats précis avec clauses de pénalité.","diff"],
+["Pierce Howard lost the interest of Chinese buyers in Shanghai because he:",["Spoke about the price","Compared China to Japan","Offered red wine","Was late"],1,"Ressentiment envers le Japon (guerre) et culture japonaise vue comme dérivée de la chinoise.","diff"],
+["Stefan Phillips was frustrated by 'Inshallah'. The course explains it through:",["Power distance","Locus of control: outcomes depend on the will of Allah","Masculinity","Polychronism"],1,"Locus of control : aux USA on contrôle son destin, dans le monde arabe tout dépend d'Allah. Inshallah ≈ « si possible ».","diff"],
+["Taoism was founded by:",["Confucius","Lao Tseu","Buddha","The Dalai Lama"],1,"Lao Tseu, il y a environ 2500 ans, à la même époque que Confucius.","religion"],
+["Which country does the course call 'surely the most Confucian country'?",["China","Japan","South Korea","Vietnam"],2,"Le slide : la Corée du Sud, « surely the most Confucian country ».","religion"],
+["The Buddhist concept that explains why there is 'no eternal truth' for many Asians is:",["Karma","Impermanence","Kami","Guanxi"],1,"Impermanence : tout change selon le contexte, alors que l'Occident vit dans un monde de permanence.","religion"],
+["In Japan, Shinto shrines are mainly used for ___ and Buddhist temples for ___.",["death / weddings","births and weddings / death ceremonies","business / prayer","nothing / everything"],1,"Shinto : naissance, mariage, prospérité. Bouddhisme : mort et éveil.","religion"],
+["What is the business consequence of Japan having no notion of revelation (no single truth)?",["Negotiations are closed","They keep negotiations more open and take different opinions into account","They refuse foreign partners","They use lawyers"],1,"Pas de vérité unique, donc des négociations plus ouvertes.","religion"],
+["In the Hindu trinity, Shiva represents:",["Creation","Preservation","Destruction","Wisdom"],2,"Brahma = création, Vishnou = préservation, Shiva = destruction.","religion"],
+["Westerners often call Hindus fatalistic. According to the course, they are rather:",["Lazy","Realistic","Pessimistic","Individualistic"],1,"Karma : on accepte son destin mais on vise quand même la réussite. Réalistes, pas fatalistes.","religion"],
+["Which gift is described as 'the biggest no-no' in Chinese culture?",["Pears","A clock or watch","Shoes","An umbrella"],1,"Offrir une horloge ou une montre est le plus grand tabou.","religion"],
+["In China, which number is considered unlucky?",["8","4","7","3"],1,"4 malchance ; 8 chance.","religion"],
+["In Thailand, according to the course, an astrologer is called to:",["Choose a wedding date","Determine the best site for a new building","Name a company","Sign contracts"],1,"Et tout le bois doit venir de la même forêt.","religion"],
+["Approximately what share of Japanese women quit their jobs when their first child is born?",["30%","50%","70%","90%"],2,"70 %.","gender"],
+["Why did the Saudi landlord ignore Lorna?",["He was rude","Speaking to her while her husband was absent would invade her privacy: it was a sign of respect","He did not speak English","He was in a hurry"],1,"C'était de la politesse et du respect selon la culture saoudienne.","gender"],
+["Which adaptation did Starbucks make for Saudi Arabia?",["Changed its colours","Erased the siren from its logo","Changed its name","Removed coffee"],1,"Sirène retirée. IKEA a aussi adapté son catalogue.","gender"],
+["Which countries are listed as AFFECTIVE trust cultures?",["USA, Denmark, Germany","China, Brazil, Saudi Arabia, Nigeria","UK, Australia","Netherlands, Sweden"],1,"Affective = du cœur. Cognitive = USA, Danemark, Allemagne, Australie, Royaume-Uni.","trust"],
+["Cognitive trust is based on:",["Emotional closeness and friendship","Confidence in another's accomplishments, skills and reliability","Religion","Family ties"],1,"La confiance « de la tête ».","trust"],
+["A Belgian manager criticised his Thai secretary in front of colleagues. Which is one of Verluyten's 3 solutions?",["Fire her","Blur the message (e.g. ask 'Do you still live out of town?')","Shout louder","Write a formal warning"],1,"Flouter l'émetteur, le récepteur ou le message.","trust"],
+["In Korea, why are problems reported at the end of the workday?",["Because managers are busy","So that people have the evening to restore damaged self-esteem (face)","Because of time zones","It's a legal rule"],1,"Signaler un problème fait perdre la face ; la soirée permet de la restaurer.","trust"],
+["In a Guanxi relationship, who tends to be favoured?",["The richest member","The weakest member","The foreigner","The oldest"],1,"Relation déséquilibrée : elle favorise le plus faible, et celui qui donne plus gagne du prestige.","trust"],
+["Someone who refuses to return a favour in a Guanxi:",["Gains prestige","Loses face and is thrown out of the Guanxi","Becomes leader","Pays a fine"],1,"Il perd la face et devient indésirable.","trust"],
+["Jeff's Colombian colleagues did not open his chocolates. Why?",["They disliked chocolate","In Colombia gifts are not opened immediately so as not to seem greedy","They were offended","They were allergic"],1,"Il n'a rien fait de mal.","trust"],
+["According to linguists cited in the course, what share of communication is linked to the meaning of words?",["55%","38%","7%","70%"],2,"55 % corps, 38 % voix, 7 % mots.","silent"],
+["Which countries are typical NEUTRAL cultures (Trompenaars)?",["Italy, France, Spain","UK, Sweden, Netherlands, Finland, Germany","Latin America","Brazil, Mexico"],1,"Emotional = Italie, France, Espagne, Amérique latine.","silent"],
+["Beckoning someone with a crooked index finger is obscene in:",["USA","Korea","Germany","UK"],1,"Le cas de Steve Reichs à Pusan.","silent"],
+["In Italy, tugging on one's earlobe means:",["I'm listening","Questioning a man's manhood","Money","Goodbye"],1,"Le cas d'Eric Woodward à Milan.","silent"],
+["In China, a smile may mean:",["Yes","No","Hunger","Love"],1,"Le sourire peut signifier « non » en Chine, tristesse ou colère au Japon, gêne en Afrique.","silent"],
+["Which are HIGH-touch societies according to the course?",["English and Germans","Mediterraneans, Arabs and Jews","Japanese","Finns"],1,"Low touch : Anglais, Allemands, beaucoup d'Asiatiques.","silent"],
+["Brazilians tapped Larry Ligo on the arm during negotiations. This means:",["They wanted a fight","In Brazil, ideas are reinforced with touch","They were bored","It was an insult"],1,"Il aurait dû faire de même.","silent"],
+["In a negotiation, an Arab host typically offers his guest the seat that:",["Is the most comfortable","Allows control of everything happening in the room","Is closest to the door","Is the lowest"],1,"Alors que l'Occidental offre le siège le plus confortable.","silent"],
+["Why did nobody want Ted Gross's green caps in Hong Kong?",["Green is the colour of death","'Wearing a green hat' means a man's partner is unfaithful","Green is unlucky for business","Caps are impolite"],1,"Une expression chinoise.","silent"],
+["In Bolivia, purple flowers are associated with:",["Weddings","Funerals","Love","Business"],1,"Violet = mort en Bolivie.","silent"],
+["White symbolises ___ in the Western world but ___ in China.",["death / birth","birth and happy events / grief","purity / wealth","peace / war"],1,"Et le noir est une couleur ordinaire en Chine.","silent"],
+["Mercedes-Benz first entered China under the name 'Bensi', which means:",["Fast car","Rush to die","Lucky star","Rich man"],1,"Une erreur de nom de marque.","silent"],
+["Why did Gerber's baby-food labels fail in Africa?",["Wrong colours","Labels there show what is inside the package, since many people cannot read","The price","The language"],1,"Un bébé sur l'étiquette… ce qui n'est pas ce qu'on veut lire.","silent"],
+["Mark Watson's job interviews in Bangkok failed with women candidates because:",["He was late","His loud, animated style intimidated shy Thai women","He spoke Thai badly","He asked about salary"],1,"Un style assertif, normal à Minneapolis.","silent"],
+["The three levels of culture (iceberg), from visible to deepest, are:",["Values, behaviour, assumptions","Visible daily behaviour, values and social morals, basic cultural assumptions","Religion, food, clothing","Laws, family, education"],1,"Le comportement visible en surface, les hypothèses de base (religion, ethnie, identité nationale) au fond.","culture"],
+["Bandura's Social Learning Theory states that people learn through:",["Punishment only","Observation, imitation and modelling","Genetics","Formal education only"],1,"Interaction réciproque entre facteurs cognitifs, comportementaux et environnementaux.","culture"],
+["According to the course, stereotypes should be used:",["Never","Only as initial points of reference, constantly updated","As absolute truths","Only in advertising"],1,"À mettre à jour et nuancer en permanence.","culture"],
+["Taking off your shoes when entering a mosque or a house in Japan is a custom that is:",["Exclusive","Indifferent","Imperative","Optional"],2,"Impérative = doit être respectée. Exclusive = réservée aux natifs.","culture"],
+["A foreign negotiator seems aggressive because he simply has a bad temper. This is a(n) ___ variable.",["Universal","Cultural","Individual","Religious"],2,"Universel = n'importe qui serait exaspéré ; culturel = s'affirmer, intimider (acquis) ; individuel = son caractère.","culture"],
+["'Link cultures' such as Catalan culture or Alsace are, according to the course:",["Closed to trade","In an excellent position to export from one area to another","Disappearing","Purely national"],1,"Des cultures de liaison entre deux « bocaux » culturels.","culture"],
+["Power distance measures:",["The physical distance between people","The extent to which power inequality is accepted","Distance to the capital","The level of income"],1,"Le degré d'égalité ou d'inégalité accepté.","hofstede"],
+["Which country has the HIGHEST power-distance score in the course table?",["India","Malaysia","France","Austria"],1,"Malaisie 104 ; Autriche 11 est le plus bas.","hofstede"],
+["According to the course, which group has LOW power distance?",["Mediterranean countries","ASEAN countries","Scandinavian, Germanic and Anglo-Saxon countries","South American countries"],2,"High PDI : Méditerranée, ASEAN, Amérique du Sud.","hofstede"],
+["In Japan, according to the 'good seller' example:",["Buyer and seller are equal","The buyer is in a very strong position and the seller must satisfy him","The seller dominates","Price is all that matters"],1,"Aux USA ils sont égaux ; le rapport de pouvoir détermine qui s'adapte.","hofstede"],
+["In collectivist cultures, 'self-actualization' (Maslow) is seen in China as:",["The highest goal","Selfish","Spiritual","Necessary"],1,"Ce qui compte, ce sont les devoirs envers la famille, les aînés et la société.","hofstede"],
+["Collectivist cultures' advertising tends to use:",["'I, You, We' messages","More colour and pictures of families and groups","Test results","Celebrities alone"],1,"Être seul = ne pas avoir d'amis.","hofstede"],
+["Bob Mitchell lost Mr Saade's trust because he:",["Talked about golf","Mentioned his elderly father lives in a nursing home","Refused coffee","Was late"],1,"Société très familiale : ne pas s'occuper de son père = partenaire peu fiable.","hofstede"],
+["'Live in order to work', 'big and fast are beautiful', admiration for the achiever describe:",["Femininity","Masculinity","Indulgence","Uncertainty avoidance"],1,"Féminité : travailler pour vivre, « small and slow are beautiful ».","hofstede"],
+["In a feminine culture, success is considered largely a function of:",["Capability","Luck","Family","Money"],1,"Les gagnants y sont vus avec méfiance.","hofstede"],
+["Ads claiming 'Test winner' with scientific proof fit cultures with:",["Low uncertainty avoidance","Strong uncertainty avoidance","High indulgence","Low power distance"],1,"Besoin d'explications, de structure et de preuves.","hofstede"],
+["Which countries does the course list as LONG-term oriented?",["USA, Canada","Hong Kong, Taiwan, Japan, South Korea, Brazil","West Africa","Russia"],1,"Short term (slide) : USA, Afrique de l'Ouest, Canada, Allemagne, Russie.","hofstede"],
+["The 'new' Hofstede dimension added to the 5-D model is:",["Power distance","Indulgence vs restraint","Long-term orientation","Masculinity"],1,"Indulgence : la vie est faite pour en profiter, vs restraint : le devoir et la vie dure.","hofstede"],
+["In a large power-distance culture, advertising typically shows:",["The daughter advising her father","The elder advising the younger","No people","Only products"],1,"Small PDI : le plus jeune conseille l'aîné.","hofstede"],
+["In Lewis's model, which group includes the Anglo-Saxon world, Northern Europe and Germanic countries?",["Multi-active","Linear-active","Reactive","Hybrid"],1,"Linear-active : orientés tâche, planificateurs, monochronic.","lewis"],
+["In Lewis's model, 'Reactive' cultures are:",["Southern Europe","All major countries in Asia except the Indian sub-continent","Latin America","Arab countries"],1,"Le sous-continent indien est hybride.","lewis"],
+["Reactive people are best described as:",["Emotional and loquacious","Good listeners who rarely initiate action","Task-oriented planners","Impulsive"],1,"Ils écoutent la position de l'autre avant de réagir.","lewis"],
+["According to Lewis, sales people tend to be:",["Linear-active","Multi-active","Reactive","Neutral"],1,"Ingénieurs et comptables : linear ; avocats et médecins : reactive.","lewis"],
+["Which of the following is one of Salacuse's 10 factors?",["Goal: contract vs relationship","Religion: Christian vs Muslim","Climate: hot vs cold","Food"],0,"Goal, attitudes, personal style, communication, time sensitivity, emotionalism, agreement form, agreement building, team organization, risk taking.","nego"],
+["'A deal is a deal' summarises:",["Particularism","Universalism","Collectivism","Femininity"],1,"Particularisme : « relationships evolve ».","nego"],
+["Which country scores HIGHEST in universalism in the course?",["USA","Switzerland","China","Nepal"],1,"Suisse 97 ; Népal 36 est le plus bas.","nego"],
+["Universalism is more common in ___ cultures.",["Buddhist","Protestant","Orthodox","Animist"],1,"À cause de la croyance religieuse en des lois du bien et du mal.","nego"],
+["'My word is my bond' reflects agreements in:",["Low-context cultures","High-context cultures","Universalist cultures","Contest cultures"],1,"Accord oral, engagement personnel.","nego"],
+["In particularist China, very strict contract clauses may:",["Reassure the partner","Offend the partner, who feels considered a cheater","Speed up the deal","Be legally required"],1,"La relation construite avant le contrat sert de garantie.","nego"],
+["Which is a Chinese negotiation tactic mentioned in the course?",["Making big concessions at the start","Feigning the breaking-off of negotiations","Signing quickly","Refusing to meet"],1,"Aussi : fixation sur des points mineurs, changer de contact, remettre en cause les acquis, laisser l'autre épuiser ses arguments.","nego"],
+["How do Russians view concessions, according to the course?",["As goodwill","As a sign of weakness","As a ritual","As necessary at the start"],1,"USA : concession au début = bonne volonté ; Japon : globale, à la fin.","nego"],
+["In Japan, concessions are usually made:",["At the very beginning","Globally and at the end of the negotiation","Never","By lawyers"],1,"","nego"],
+["A low-context buyer wants delivery of 3 machines within 9, 12 and 15 months; the high-context seller proposes:",["9 months exactly","Between 1 and 2 years","No deadline","6 months"],1,"Une asymétrie de précision et de projection dans le futur.","nego"],
+["'Expanding the pie', win-win, the relationship is important:",["Distributive negotiation","Integrative negotiation","Contest negotiation","Hard selling"],1,"Distributive = slicing the pie, win-lose.","nego"],
+["Why is a low economic value of time an asset for Asian negotiators facing Westerners?",["They work faster","Westerners tend to make concessions to reach a result quicker","They have more staff","They know the law better"],1,"Les Orientaux sont naturellement patients.","nego"],
+["In which Wursten group is Belgium?",["Contest","Network","Diplomats","Great Family"],2,"Avec France, Suisse romande, Italie, Pologne, Espagne.","wursten"],
+["The 'Contest' culture group includes:",["Germany, Austria","USA, Great Britain, New Zealand","Netherlands, Denmark","Brazil, Russia"],1,"Compétition, indépendance, prise de risque, l'échec est positif.","wursten"],
+["Which group's keywords are 'consensus, cooperation, decentralization, well-being, social ethics'?",["Diplomats","Network","Social Pyramid","Contest"],1,"Les pays nordiques et les Pays-Bas.","wursten"],
+["Germany, German-speaking Switzerland, Austria, Hungary and Czech Republic form:",["The Great Family","The Well-oiled machine","The Diplomats","The Network"],1,"Structure, procédures, mais pas d'obéissance aveugle.","wursten"],
+["Brazil, Russia, Turkey, Portugal, South Korea and Morocco belong to:",["Social Pyramid","Great Family","Contest","Network"],1,"Hiérarchie, loyauté, ordres implicites.","wursten"],
+["China, Singapore, Hong Kong, Thailand, India and Malaysia belong to:",["Great Family","Social Pyramid","Diplomats","Well-oiled machine"],1,"Hiérarchie, harmonie, communication indirecte, guanxi.","wursten"],
+["The Belgian 'compromise' differs from the Nordic 'consensus' because in consensus:",["Each side got something","Parties produce 'the grey' together, then each genuinely defends it","Nobody agrees","The boss decides"],1,"Le compromis des Diplomats peut être remis en question.","wursten"],
+["In Diplomats cultures, the 'sense of honour' means people:",["Obey every order to the letter","Respect the spirit of the order rather than the letter","Never obey","Fight authority openly"],1,"C'est la tension entre PDI élevé et individualisme élevé.","wursten"],
+["According to the course, what interests the Chinese (Social Pyramid) partner most?",["Your reliability","Your success in your market","Your guarantees","Your references"],1,"UAI de 30 : il tente sa chance plus vite.","wursten"],
+["'Soft selling' is associated with ___ and 'hard selling' with ___.",["Germany / Great Britain","Great Britain / Germany","Mexico / Venezuela","Italy / Switzerland"],1,"Au Mexique on insiste sur le prix, au Venezuela sur la qualité.","nego"]
+];
+const TH={intro:"1 Intro",context:"2 Contexte",diff:"3a–c",religion:"3d Religion",gender:"3e Genre",trust:"3f–g Trust/Face",silent:"3h Silent",culture:"4 Culture",hofstede:"5 Hofstede",lewis:"6 Lewis",nego:"7 Négociation",wursten:"8 Wursten"};
+function renderQ(q,i,box,immediate){
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML='<div><span class="tag">'+TH[q[4]]+'</span><b>'+(i+1)+'.</b> '+q[0]+'</div>';
+ const opts=shuffle(q[1].map((o,j)=>({o,j})));
+ opts.forEach(({o,j})=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.dataset.j=j;
+  b.onclick=()=>{if(immediate){if(d.dataset.done)return;d.dataset.done=1;markQ(d,q,j)}else{d.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');d.dataset.ans=j}};d.appendChild(b)});
+ const ex=document.createElement('div');ex.className='ex';d.appendChild(ex);box.appendChild(d);return d}
+function markQ(d,q,j){d.querySelectorAll('.opt').forEach(x=>{const k=+x.dataset.j;if(k===q[2])x.classList.add('ok');else if(k===j)x.classList.add('ko')});const ex=d.querySelector('.ex');ex.style.display='block';ex.innerHTML=(j===q[2]?'<b>✅ Bien joué !</b> ':'<b>❌ Pas tout à fait.</b> Bonne réponse : « '+q[1][q[2]]+' ». ')+q[3]}
+// themed quiz with filter
+const qb=document.getElementById('quiz');
+const sel=document.createElement('div');sel.className='chipset';
+const qlist=document.createElement('div');
+function showTheme(t){[...sel.children].forEach(b=>b.style.outline=b.dataset.t===t?'2px solid var(--acc)':'');qlist.innerHTML='';Q.filter(q=>t==='all'||q[4]===t).forEach((q,i)=>renderQ(q,i,qlist,true))}
+[['all','Tout ('+Q.length+')'],...Object.entries(TH)].forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.dataset.t=k;b.onclick=()=>showTheme(k);sel.appendChild(b)});
+qb.appendChild(sel);qb.appendChild(qlist);showTheme('intro');
+
+// ===== exam
+let timer;
+document.getElementById('startExam').onclick=()=>{
+ const box=document.getElementById('examBox');box.innerHTML='';clearInterval(timer);
+ const qs=shuffle(Q).slice(0,20);const t0=Date.now();
+ const st=document.createElement('div');st.className='stat';st.innerHTML='<div><small>Chrono</small><span id="chr">00:00</span></div><div><small>Questions</small><span>20</span></div>';box.appendChild(st);
+ timer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);const c=document.getElementById('chr');if(c)c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+ const ds=qs.map((q,i)=>renderQ(q,i,box,false));
+ const fin=document.createElement('button');fin.className='btn';fin.textContent='Terminer et corriger';fin.style.marginTop='10px';box.appendChild(fin);
+ fin.onclick=()=>{clearInterval(timer);let ok=0;const miss={};
+  ds.forEach((d,i)=>{const j=d.dataset.ans===undefined?-1:+d.dataset.ans;d.querySelectorAll('.opt').forEach(b=>b.onclick=null);markQ(d,qs[i],j);if(j===qs[i][2])ok++;else miss[qs[i][4]]=(miss[qs[i][4]]||0)+1});
+  fin.remove();const r=document.createElement('div');r.className='callout '+(ok>=12?'idea':'warn');
+  const rev=Object.entries(miss).sort((a,b)=>b[1]-a[1]).map(([k,n])=>TH[k]+' ('+n+')').join(' · ');
+  r.innerHTML='<b>Score : '+ok+' / 20</b>'+(ok>=16?'Excellent, tu es prêt.':ok>=12?'Bien, révise encore les points faibles.':'Relis les sections ci-dessous, puis refais un examen.')+(rev?'<br>À revoir : '+rev:'')+'<div class="bar" style="margin-top:8px"><i style="width:'+(ok*5)+'%"></i></div>';
+  box.insertBefore(r,box.children[1]);r.scrollIntoView({behavior:'smooth',block:'center'})};
+};
+</script>
+</body>
+</html>
