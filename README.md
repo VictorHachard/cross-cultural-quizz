@@ -30,9 +30,9 @@ Le PDF des slides du prof reste hors dépôt (voir `.gitignore`).
 
 ## Vidéo
 
-[`video.html`](video.html) lit `video/cours.mp4` : tout le cours en 16 minutes (36 slides, voix de synthèse),
+[`video.html`](video.html) lit `video/cours.mp4` : tout le cours en 16 minutes (36 slides illustrées, voix de synthèse, éléments qui apparaissent au fil de la voix),
 avec accès direct par chapitre. Elle est fabriquée par [`tools/build_video.py`](tools/build_video.py)
-(slides HTML rendues par Edge headless, voix `edge-tts`, montage ffmpeg) :
+à partir du contenu de [`tools/slides.py`](tools/slides.py) (slides HTML rendues par Edge headless, voix `edge-tts`, montage ffmpeg) :
 
     pip install edge-tts
     python tools/build_video.py <dossier_de_travail>
