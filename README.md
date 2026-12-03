@@ -5,7 +5,7 @@ Petit quiz web (une page, sans dépendance) pour réviser le cours
 
 **En ligne : https://victorhachard.github.io/cross-cultural-quizz/**
 
-- **383 questions** couvrant les 607 slides, réparties en 12 chapitres (globalisation, high / low context,
+- **192 questions** couvrant les 607 slides, réparties en 12 chapitres (globalisation, high / low context,
   status-time-action, religion, gender, trust-face-guanxi, silent language, culture, Hofstede, Lewis,
   négociation, Wursten).
 - **QCM** : 4 propositions mélangées, une seule bonne réponse, explication après chaque question.
