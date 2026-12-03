@@ -27,3 +27,12 @@ les cases », flashcards), liée depuis l'accueil.
 Ouvrir `index.html` dans un navigateur, ou via GitHub Pages.
 
 Le PDF des slides du prof reste hors dépôt (voir `.gitignore`).
+
+## Vidéo
+
+[`video.html`](video.html) lit `video/cours.mp4` : tout le cours en 16 minutes (36 slides, voix de synthèse),
+avec accès direct par chapitre. Elle est fabriquée par [`tools/build_video.py`](tools/build_video.py)
+(slides HTML rendues par Edge headless, voix `edge-tts`, montage ffmpeg) :
+
+    pip install edge-tts
+    python tools/build_video.py <dossier_de_travail>

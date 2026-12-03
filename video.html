@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidéo — Cross-cultural negotiation</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --line:#2a323d;
+    --txt:#e6edf3; --dim:#96a3b3; --acc:#4f8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 16px}
+  a.back{display:inline-block;margin-bottom:16px;font-size:13px;text-decoration:none;color:#fff;
+         background:var(--acc);padding:5px 12px;border-radius:99px;font-weight:600}
+  video{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#000}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:20px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  button{font:inherit;font-size:13.5px;cursor:pointer;border-radius:99px;border:1px solid var(--line);
+         background:var(--panel2);color:var(--txt);padding:6px 12px;transition:.12s}
+  button:hover{border-color:var(--acc)}
+  button.on{border-color:var(--acc);background:rgba(79,140,255,.16);color:#fff}
+  button i{font-style:normal;color:var(--dim);margin-left:6px;font-size:12px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Quiz</a>
+  <h1>Tout le cours en vidéo</h1>
+  <p class="sub">16 minutes, les mots clés à l'écran et une voix qui explique. Clique sur un chapitre pour y aller directement.</p>
+
+  <video id="v" src="video/cours.mp4" controls preload="metadata" playsinline></video>
+
+  <div class="lbl">Vitesse</div>
+  <div class="chips" id="speeds">
+    <button data-r="1" class="on">×1</button>
+    <button data-r="1.25">×1,25</button>
+    <button data-r="1.5">×1,5</button>
+    <button data-r="2">×2</button>
+  </div>
+
+  <div class="lbl">Chapitres</div>
+  <div class="chips" id="chaps"></div>
+</div>
+
+<script src="video/chapitres.js"></script>
+<script>
+const v = document.getElementById("v"), box = document.getElementById("chaps");
+const mmss = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+CHAPITRES.forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c.title;
+  const i = document.createElement("i"); i.textContent = mmss(c.t); b.appendChild(i);
+  b.onclick = () => { v.currentTime = c.t; v.play(); };
+  box.appendChild(b);
+});
+/* surligne le chapitre en cours de lecture */
+v.ontimeupdate = () => {
+  let k = 0;
+  CHAPITRES.forEach((c, n) => { if (v.currentTime >= c.t - .05) k = n; });
+  Array.from(box.children).forEach((b, n) => b.classList.toggle("on", n === k));
+};
+Array.from(document.getElementById("speeds").children).forEach(b => b.onclick = () => {
+  v.playbackRate = +b.dataset.r;
+  Array.from(b.parentNode.children).forEach(x => x.classList.toggle("on", x === b));
+});
+</script>
+</body>
+</html>
